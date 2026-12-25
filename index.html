@@ -310,6 +310,12 @@ video{width:100%;aspect-ratio:16/9;display:block;border-radius:12px;background:#
 .app div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;padding:8px 14px}.app div+div{border-top:1px solid var(--line)}
 .app dt{color:var(--ink2)}.app dd{margin:0;font-weight:600}
 .proba{background:#FBF1E4;color:#8A5A12;text-align:center;font-size:14px;font-weight:500;padding:7px 16px}
+.appvan,.appnincs{font-family:var(--ui);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px;font-size:15.5px}
+.appvan{background:var(--r-fo-bg);border-color:transparent}.appvan p,.appnincs p{margin:0 0 6px}
+.appvan .appnev{font-size:21px;font-weight:700}.appvan .appki{margin:0;font-size:13.5px;color:var(--ink2)}
+.appki button,.vmind{border:0;background:none;padding:4px 2px;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+.appnincs button{border:0;border-radius:999px;background:var(--r-fo);color:#fff;font:600 15px var(--ui);padding:9px 16px;cursor:pointer}
+.appd summary{cursor:pointer;font:14.5px var(--ui);color:var(--ink2);padding:6px 0}
 .badge.u{background:#FBF1E4;color:#8A5A12}
 .cform label.f{display:block;font-weight:600;margin-bottom:14px}.cform input[type=text],.cform textarea,.cform select{display:block;width:100%;margin-top:5px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;font-weight:400;background:#fff}
 .cform textarea{min-height:90px}
@@ -379,6 +385,8 @@ async function makeApi() {
     async feedback() { return chk(await sb.from("bp_feedback").select(fbSel).order("created_at", { ascending: false })).map(f => ({ id:f.id, card:f.card_id, uid:f.user_id, tried:f.kiprobalta, r:f.ertekeles, o:f.osztaly, m:f.megjegyzes, d:f.created_at, n:f.profiles?.full_name || (f.profiles?.email || "").split("@")[0] || "Egy kolléga" })); },
     async addFeedback(f) { chk(await sb.from("bp_feedback").insert({ card_id:f.card, kiprobalta:f.tried, ertekeles:f.r, osztaly:f.o || null, megjegyzes:f.m || null })); },
     async delFeedback(id) { chk(await sb.from("bp_feedback").delete().eq("id", id)); },
+    async appban() { return Object.fromEntries(chk(await sb.from("bp_appban").select("card_id,created_at,profiles(full_name,email)")).map(x => [x.card_id, { d:x.created_at, n:x.profiles?.full_name || (x.profiles?.email || "").split("@")[0] || "egy kolléga" }])); },
+    async setAppban(id, van) { if (!van) return chk(await sb.from("bp_appban").delete().eq("card_id", id)); const { error } = await sb.from("bp_appban").insert({ card_id:id }); if (error && error.code !== "23505") throw error; },
     async addCard(c) { chk(await sb.from("bp_cards").insert(c)); },
     async setStatus(id, statusz) { chk(await sb.from("bp_cards").update({ statusz }).eq("id", id)); },
     async kepek(slugs) { if (!slugs.length) return {}; const d = chk(await sb.storage.from(TAR).createSignedUrls(slugs.map(s => `kep/${s}.jpg`), 43200)); return Object.fromEntries(d.filter(x => x.signedUrl).map(x => [x.path.slice(4, -4), x.signedUrl])); },
@@ -408,6 +416,7 @@ const FACETS = [
   {key:"cel", title:"Mire jó", vals:CEL},
   {key:"tipus", title:"Típus", vals:Object.keys(TIP)},
   {key:"proba", title:"Kipróbálva", vals:["igen"], lbl:()=>"Csak a kipróbáltak"},
+  {key:"appban", title:"BlazePod app", vals:["van","nincs"], lbl:v=>v==="van"?"Már az appban van":"Még létre kell hozni"},
   {key:"statusz", title:"Állapot", vals:["javaslat","archiv"], lbl:v=>v==="javaslat"?"Javaslatok":"Archiváltak", editor:true},
 ];
 const SITS = [
@@ -417,19 +426,25 @@ const SITS = [
   ["Alsó, tornaszoba",{tipus:["Alsós gyakorlat"],helyszin:["Tornaszoba"]},"#B8417A","#F8E3ED"],
   ["Felső és gimi",{tipus:["Felsős és gimis gyakorlat"]},"#6B4F8E","#EFEAF5"],
 ];
-let CARDS=[], FB=[], state={q:"",f:{}}, openId=null, star=0, lastFocus=null;
+let CARDS=[], FB=[], APPBAN={}, state={q:"",f:{}}, openId=null, star=0, lastFocus=null;
 const fbOf = c => FB.filter(f=>f.card===c.id);
 const tried = c => c.kiprobalva || fbOf(c).some(f=>f.tried);
-const valOf = (c,k) => k==="proba" ? (tried(c)?["igen"]:[]) : k==="tipus"||k==="statusz" ? [c[k]] : (c[k]||[]);
+/* A BlazePod-fiók közös: amit egy kolléga egyszer elmentett, azt a többieknek már csak meg kell nyitni. */
+const appNev = c => c.tipus==="Kezdd itt" ? "" : c.app_nev || (c.app?.length ? "DSZP "+c.cim : "");
+/* A videók létrehozós része másodpercben. Az adatbázis kihagy mezője felülírja, új videónál ott kell megadni. */
+const LETREHOZAS = { fenyvalto:[[27.5,77.6]], fenyvonat:[[30.4,77.3]], dzsungeltura:[[35.5,83.4]] };
+const kihagy = c => !APPBAN[c.id] ? [] : c.kihagy?.length ? c.kihagy : LETREHOZAS[c.slug]||[];
+const hossz = c => Math.round(c.hossz - kihagy(c).reduce((a,[k,v])=>a+v-k,0));
+const valOf = (c,k) => k==="appban" ? (appNev(c)?[APPBAN[c.id]?"van":"nincs"]:[]) : k==="proba" ? (tried(c)?["igen"]:[]) : k==="tipus"||k==="statusz" ? [c[k]] : (c[k]||[]);
 const text = c => norm([c.cim,c.tipus,c.rovid,c.feladat,c.podok_helye,c.mondd,c.figyelj,c.hibak,c.variaciok,c.inditas,...(c.app||[]),...c.korosztaly.map(k=>KOR[k]),...c.helyszin,...c.cel].join(" "));
 const match = (c,ex) => (c.statusz!=="archiv" || ex==="statusz" || state.f.statusz?.includes("archiv")) && norm(state.q).split(/\s+/).filter(Boolean).every(t=>text(c).includes(t)) && FACETS.every(F=>F.key===ex || !state.f[F.key]?.length || state.f[F.key].some(v=>valOf(c,F.key).includes(v)));
 const active = () => state.q.trim() || Object.values(state.f).some(v=>v.length);
 const stars = c => { const r=fbOf(c).map(f=>f.r).filter(Boolean); return r.length?`<span class="stars">★ ${(r.reduce((a,b)=>a+b,0)/r.length).toFixed(1).replace(".",",")} <i>(${r.length})</i></span>`:""; };
-const badges = c => (c.statusz==="javaslat"?'<span class="badge j">Javaslat</span>':c.statusz==="archiv"?'<span class="badge a">Archivált</span>':"")+(tried(c)?'<span class="badge p">✓ Kipróbálva</span>':c.tipus==="Kezdd itt"?"":'<span class="badge u">Még nem próbáltuk ki</span>')+stars(c);
+const badges = c => (APPBAN[c.id]&&appNev(c)?'<span class="badge p">✓ Az appban van</span>':"")+(c.statusz==="javaslat"?'<span class="badge j">Javaslat</span>':c.statusz==="archiv"?'<span class="badge a">Archivált</span>':"")+(tried(c)?'<span class="badge p">✓ Kipróbálva</span>':c.tipus==="Kezdd itt"?"":'<span class="badge u">Még nem próbáltuk ki</span>')+stars(c);
 const pills = c => [...(c.korosztaly.length===3?["Mindenkinek"]:c.korosztaly.map(k=>KOR[k])),...c.helyszin,...(c.podok&&c.tipus!=="Kezdd itt"?[c.podok+" pod"]:[])];
 
 function cardHTML(c) { return `<article class="card" style="--rc:${TIP[c.tipus][0]}" data-id="${c.id}" tabindex="0" role="button" aria-label="${esc(c.cim)}">
-  ${c.slug?`<div class="thumb">${kepUrl(c)?`<img src="${esc(kepUrl(c))}" alt="" loading="lazy">`:""}<b><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 1l13 8-13 8z" fill="#22303C"/></svg></b><i>${ido(c.hossz)}</i></div>`:'<div class="thumb no">Még nincs videó</div>'}
+  ${c.slug?`<div class="thumb">${kepUrl(c)?`<img src="${esc(kepUrl(c))}" alt="" loading="lazy">`:""}<b><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 1l13 8-13 8z" fill="#22303C"/></svg></b><i>${ido(hossz(c))}</i></div>`:'<div class="thumb no">Még nincs videó</div>'}
   <div class="role">${esc(c.tipus)}</div><h4>${esc(c.cim)}</h4><div class="meta">${pills(c).map(p=>`<span class="pill">${esc(p)}</span>`).join("")}</div>
   <p class="ex">${esc(c.rovid)}</p><footer>${badges(c)}</footer></article>`; }
 function renderSide() {
@@ -449,6 +464,18 @@ function render() {
 const steps = s => { const L=lines(s); return L.length>1&&L.every(l=>/^\d+\.\s/.test(l)) ? `<ol class="steps">${L.map(l=>`<li><span class="num">${parseInt(l)}</span>${esc(l.replace(/^\d+\.\s/,""))}</li>`).join("")}</ol>` : L.map(l=>`<p>${esc(l)}</p>`).join(""); };
 const list = s => { const L=lines(s); return L.length>1?`<ul class="qs">${L.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:`<p>${esc(L[0])}</p>`; };
 const appHTML = a => `<dl class="app">${a.map(x=>{ const i=x.indexOf(": "); return `<div><dt>${esc(i<0?"Elrendezés":x.slice(0,i))}</dt><dd>${esc(i<0?x:x.slice(i+2))}</dd></div>`; }).join("")}</dl>`;
+function appBlokk(c) {
+  const nev=appNev(c), a=APPBAN[c.id], beall=c.app?.length?appHTML(c.app):"";
+  if (!nev) return beall?`<h3>App-beállítás</h3>${beall}`:"";
+  if (a) return `<h3>Az appban</h3><div class="appvan"><p>Ezt a gyakorlatot már nem kell létrehozni. A kezdőképernyőn keresd meg a <b>My Activities</b> sorban, és nyisd meg:</p><p class="appnev">${esc(nev)}</p><p class="appki">Létrehozta: ${esc(a.n)}, ${new Date(a.d).toLocaleDateString("hu-HU")} <button data-appban="0">Mégsincs az appban</button></p></div>${beall?`<details class="appd"><summary>Beállítások, ha ellenőriznéd</summary>${beall}</details>`:""}`;
+  return `<h3>Az appban</h3><p>Ezt a gyakorlatot még senki nem hozta létre. Elég egyszer beállítani: a fiók közös, ezért utána mindenki megtalálja a My Activities sorban.</p>${beall}<div class="appnincs"><p>Elmentetted <b>${esc(nev)}</b> néven? Jelöld be, hogy másnak már ne kelljen.</p><button data-appban="1">✓ Létrehoztam az appban</button></div>`;
+}
+/* A létrehozós rész átugrása: rAF-ban figyeljük, mert a timeupdate túl ritka, és belehallatszana. */
+let mindet=false;
+function ugras(v,c) {
+  const f=()=>{ if(!v.isConnected||openId!==c.id) return; if(!mindet&&!v.seeking) for(const [k,e] of kihagy(c)) if(v.currentTime>=k-0.05&&v.currentTime<e-0.1) { v.currentTime=e; break; } if(!v.paused) requestAnimationFrame(f); };
+  v.addEventListener("play",f); v.addEventListener("seeked",f);
+}
 function fbHTML(c) { const L=fbOf(c); return L.length?`<ul class="fbl">${L.map(f=>`<li><div class="fbh"><b>${esc(f.n)}</b><span>${new Date(f.d).toLocaleDateString("hu-HU")}</span>${f.r?`<span class="stars">${"★".repeat(f.r)}${"☆".repeat(5-f.r)}</span>`:""}${f.tried?'<span class="badge p">✓ Kipróbálta</span>':""}${f.o?`<span>${esc(f.o)}</span>`:""}${f.uid===me.id||isEd()?`<span class="fbx"><button data-fbdel="${f.id}">Törlés</button></span>`:""}</div>${lines(f.m).map(l=>`<p>${esc(l)}</p>`).join("")}</li>`).join("")}</ul>`:'<p class="fbe">Még senki nem írt róla. Ha kipróbáltad, írd meg, hogy ment: segítesz vele a következőnek.</p>'; }
 function show(html,col) {
   const d=$("drawer"); d.style.setProperty("--rc",col[0]); d.style.setProperty("--rbg",col[1]); d.innerHTML=html;
@@ -457,19 +484,19 @@ function show(html,col) {
 }
 const setHash = h => { try { history.replaceState(null,"",h?"#"+h:location.pathname+location.search); } catch(e) {} };
 function openCard(id) {
-  const c=CARDS.find(x=>x.id===id); if(!c) return; openId=id; star=0;
+  const c=CARDS.find(x=>x.id===id); if(!c) return; openId=id; star=0; mindet=false;
   const S=(h,x)=>x?`<h3>${h}</h3>${x}`:"";
   show(`<div class="dhead"><button class="dclose" data-close aria-label="Bezárás">✕</button><div class="role">${esc(c.tipus)}</div><h2 id="dtitle">${esc(c.cim)}</h2><div class="meta">${[...pills(c),...(c.letszam?[c.letszam]:[]),...c.cel].map(p=>`<span class="pill">${esc(p)}</span>`).join("")}</div>
     <div class="dactions"><button class="fbbtn" data-fbopen>✎ Kipróbáltam / megjegyzést írok</button>${isEd()&&c.statusz!=="aktiv"?`<button data-status="aktiv">${c.statusz==="javaslat"?"Jóváhagyás":"Visszaállítás"}</button>`:""}${isEd()&&c.statusz!=="archiv"?`<button data-status="archiv">Archiválás</button>`:""}<span class="meta" style="align-items:center">${badges(c)}</span></div></div>
-    <div class="dbody">${c.slug?`<video controls playsinline preload="metadata" poster="${esc(kepUrl(c))}"></video>`:""}${c.allapot?`<p class="vnote">${esc(c.allapot)}</p>`:""}
-    <div class="read">${S("Feladat",steps(c.feladat))}${S("App-beállítás",c.app?.length?appHTML(c.app):"")}${S("Podok helye",c.podok_helye&&steps(c.podok_helye))}${S("Mit mondj a gyerekeknek",c.mondd&&list(c.mondd))}${S("Indítás és menet",c.inditas&&steps(c.inditas))}${S("Mire figyelj",c.figyelj&&`<div class="note">${lines(c.figyelj).map(l=>`<p>${esc(l)}</p>`).join("")}</div>`)}${S("Ha valami nem megy",c.hibak&&list(c.hibak))}${S("Variációk",c.variaciok&&list(c.variaciok))}
+    <div class="dbody">${c.slug?`<video controls playsinline preload="metadata" poster="${esc(kepUrl(c))}"></video>${kihagy(c).length?'<p class="vnote">A videó a létrehozós részt átugorja, mert ez a gyakorlat már az appban van. <button class="vmind" data-mindet>Mutasd azt is</button></p>':""}`:""}${c.allapot?`<p class="vnote">${esc(c.allapot)}</p>`:""}
+    <div class="read">${S("Feladat",steps(c.feladat))}${appBlokk(c)}${S("Podok helye",c.podok_helye&&steps(c.podok_helye))}${S("Mit mondj a gyerekeknek",c.mondd&&list(c.mondd))}${S("Indítás és menet",c.inditas&&steps(c.inditas))}${S("Mire figyelj",c.figyelj&&`<div class="note">${lines(c.figyelj).map(l=>`<p>${esc(l)}</p>`).join("")}</div>`)}${S("Ha valami nem megy",c.hibak&&list(c.hibak))}${S("Variációk",c.variaciok&&list(c.variaciok))}
     ${c.tipus==="Kezdd itt"?"":'<h3>Óra után</h3><p>Nézd meg az appban a podok töltöttségét, és ha alacsony, tedd őket töltőre.</p>'}
     <h3 id="fbhead">Kollégák tapasztalatai</h3>
     <form class="fbform" id="fbform" hidden><div class="row"><label class="chk"><input type="checkbox" id="fbtried" checked> Kipróbáltam</label><div class="starin" id="fbstars" role="group" aria-label="Értékelés">${[1,2,3,4,5].map(i=>`<button type="button" data-star="${i}" aria-label="${i} csillag">★</button>`).join("")}</div></div>
     <div class="row"><input type="text" id="fbgrade" maxlength="40" aria-label="Osztály" placeholder="Melyik osztállyal? (pl. 3.b)"></div><textarea id="fbtext" maxlength="3000" aria-label="Megjegyzés" placeholder="Hogy ment? Mire figyeljen, aki legközelebb csinálja?"></textarea><div class="acts"><button class="pri" type="submit">Elküldöm</button><button type="button" data-fbcancel>Mégse</button></div></form>
     <div id="fblist">${fbHTML(c)}</div></div></div>`, TIP[c.tipus]);
   setHash(c.slug||"");
-  if (c.slug) api.video(c.slug).then(u=>{ const v=$("drawer").querySelector("video"); if (v&&openId===id) v.src=u; }).catch(()=>{ const v=$("drawer").querySelector("video"); if (v&&openId===id) v.outerHTML='<p class="vnote">Ez a videó most nem érhető el.</p>'; });
+  if (c.slug) api.video(c.slug).then(u=>{ const v=$("drawer").querySelector("video"); if (v&&openId===id) { ugras(v,c); v.src=u; } }).catch(()=>{ const v=$("drawer").querySelector("video"); if (v&&openId===id) v.outerHTML='<p class="vnote">Ez a videó most nem érhető el.</p>'; });
 }
 function openForm() {
   openId=null; const opt=a=>a.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join("");
@@ -477,7 +504,7 @@ function openForm() {
   <div class="dbody"><form class="cform" id="cform"><label class="f">Cím<input type="text" id="n_cim" maxlength="80" required></label><label class="f">Kiknek<select id="n_tip">${opt([["Alsós gyakorlat","Alsósoknak"],["Felsős és gimis gyakorlat","Felsősöknek és gimiseknek"]])}</select></label><label class="f">Helyszín<select id="n_hely">${opt(HELY.map(h=>[h,h]))}</select></label><label class="f">Mire jó<select id="n_cel">${opt(CEL.map(h=>[h,h]))}</select></label><label class="f">Mi a feladat?<textarea id="n_fel" required maxlength="3000"></textarea></label><label class="f">Podok helye<textarea id="n_pod" maxlength="2000"></textarea></label><label class="f">App-beállítás, soronként egy<textarea id="n_app" maxlength="1000" placeholder="Stations: 3"></textarea></label><div class="dactions"><button class="pri" type="submit">Beküldöm</button><button type="button" data-close>Mégse</button></div></form></div>`, TIP["Alsós gyakorlat"]);
 }
 function closeAll() { const d=$("drawer"); d.querySelector("video")?.pause(); d.classList.remove("on"); $("scrim").classList.remove("on"); document.body.style.overflow=""; if(openId) setHash(""); openId=null; lastFocus?.focus?.(); }
-async function reload() { [CARDS,FB] = await Promise.all([api.cards(),api.feedback()]); const uj=CARDS.filter(c=>c.slug&&!KEPEK[c.slug]).map(c=>c.slug); try { Object.assign(KEPEK, await api.kepek(uj)); } catch(e) { console.warn(e); } }
+async function reload() { [CARDS,FB,APPBAN] = await Promise.all([api.cards(),api.feedback(),api.appban()]); const uj=CARDS.filter(c=>c.slug&&!KEPEK[c.slug]).map(c=>c.slug); try { Object.assign(KEPEK, await api.kepek(uj)); } catch(e) { console.warn(e); } }
 const tryDo = async f => { try { await f(); return true; } catch(e) { toast("Nem sikerült: "+errMsg(e),true); return false; } };
 
 $("q").addEventListener("input",e=>{ state.q=e.target.value; render(); });
@@ -504,6 +531,8 @@ document.addEventListener("click",async e=>{ const t=e.target.closest("button,[d
   else if(d.star) { star=+d.star===star?0:+d.star; document.querySelectorAll("#fbstars button").forEach(b=>b.classList.toggle("on",+b.dataset.star<=star)); }
   else if(d.fbdel) { const id=openId; if(await tryDo(async()=>{ await api.delFeedback(+d.fbdel); await reload(); })) { render(); openCard(id); toast("Törölve."); } }
   else if(d.status) { const id=openId; if(await tryDo(async()=>{ await api.setStatus(id,d.status); await reload(); })) { render(); openCard(id); toast(d.status==="aktiv"?"Mostantól mindenki látja.":"Archiválva."); } }
+  else if(d.appban) { const id=openId, van=d.appban==="1"; if(await tryDo(async()=>{ await api.setAppban(id,van); await reload(); })) { render(); openCard(id); toast(van?"Köszönjük! A többieknek már csak meg kell nyitni.":"Visszavonva, újra a beállítás látszik."); } }
+  else if("mindet" in d) { mindet=!mindet; t.textContent=mindet?"Mégis ugorja át":"Mutasd azt is"; }
   else if(t.id==="suggbtn") { state={q:"",f:{statusz:["javaslat"]}}; $("q").value=""; render(); }
   else if(t.id==="ubtn") { $("umenu").hidden=!$("umenu").hidden; t.setAttribute("aria-expanded",String(!$("umenu").hidden)); }
   else if(d.menu==="logout") { await api.signOut(); location.reload(); }
