@@ -4,4 +4,6 @@ Kártyás videótár BlazePod-gyakorlatokhoz, a Diákszempont tantestületének.
 
 A repó nyilvános, ezért csak az oldal kódja van benne. A videók, a borítóképek és a kártyák szövege (`video/`, `kep/`, `kartyak.json`) nem kerülnek bele, ezeket a `.gitignore` is kizárja. Jelszó, titkos kulcs és a kollégák adatai sem tehetők ide.
 
-Az adatréteg az `index.html` `api` objektuma: most helyi fájlból és a böngésző tárolójából olvas, élesben erre épül majd a belépés és az adatbázis.
+Belépés iskolai e-mailre küldött kóddal. A kártyák (`bp_cards`), a megjegyzések (`bp_feedback`) és a zárt videótár (`blazepod`) Supabase-ben vannak. Az `index.html`-ben lévő kulcs a böngészőnek szánt nyilvános kulcs, a hozzáférést az adatbázis szabályai korlátozzák.
+
+A szerkesztők a fiókmenüből tölthetnek fel videót és borítóképet. A fájl neve a kártya `slug` értéke, például `fenyvalto.mp4` és `fenyvalto.jpg`.
