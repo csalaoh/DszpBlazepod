@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8"><title>DSZP Blazepod</title>
+<meta name="claude:search" content="Kártyás videótár BlazePod-gyakorlatokhoz testnevelésórára. A tanár korosztály, helyszín és cél szerint szűr, a kártyán megnézi a videót, és elolvassa az app beállítását, a podok helyét és az utasításokat.">
+<meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet"><style>
+:root{
+  --paper:#F5F7F6; --panel:#FFFFFF; --ink:#22303C; --ink2:#55636E; --ink3:#83909A;
+  --line:#D8DEDC; --soft:#E9EEEC;
+  --r-rah:#D9892B; --r-fo:#2E7D74; --r-lez:#6B4F8E; --r-tel:#22303C;
+  --r-rah-bg:#FBF1E4; --r-fo-bg:#E6F2F0; --r-lez-bg:#EFEAF5; --r-tel-bg:#E7EBEF;
+  --focus:#2E7D74;
+  --ui:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --read:"Literata",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.45}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+a{color:var(--r-fo)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.top-in{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:12px 24px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);background:none;border:0;padding:0}
+.brand svg{flex:none}
+.brand b{font-size:19px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.brand span{display:block;font-size:12.5px;color:var(--ink2);font-weight:500;text-align:left}
+.search{flex:1;position:relative;max-width:720px}
+.search input{width:100%;height:46px;border:1.5px solid var(--line);background:var(--panel);border-radius:23px;padding:0 44px 0 46px;font-size:16px}
+.search input:focus{border-color:var(--r-fo);outline:none;box-shadow:0 0 0 3px rgba(46,125,116,.18)}
+.search .ico{position:absolute;left:16px;top:13px;color:var(--ink3)}
+.search .clr{position:absolute;right:8px;top:7px;width:32px;height:32px;border-radius:16px;border:0;background:var(--soft);display:none}
+.search.has .clr{display:block}
+.planbtn{display:flex;align-items:center;gap:10px;height:46px;padding:0 16px 0 10px;border-radius:23px;border:1.5px solid var(--line);background:var(--panel);font-weight:600;white-space:nowrap}
+.planbtn:hover{border-color:var(--ink3)}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:268px minmax(0,1fr);gap:32px;padding:24px}
+main{min-width:0}
+.side{position:sticky;top:96px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;padding-right:6px}
+.fg{border-bottom:1px solid var(--line);padding:14px 0}
+.fg:first-child{padding-top:0}
+.fg h3{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--ink)}
+.fg .hint{font-size:12.5px;color:var(--ink3);margin:-4px 0 8px}
+.opt{display:flex;align-items:center;gap:9px;padding:4px 6px;margin:0 -6px;border-radius:7px;font-size:14.5px;cursor:pointer}
+.opt:hover{background:var(--soft)}
+.opt input{width:17px;height:17px;accent-color:var(--r-fo);margin:0;flex:none}
+.opt .n{margin-left:auto;font-size:12.5px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.opt.zero{color:var(--ink3)}
+.dot{width:10px;height:10px;border-radius:5px;flex:none}
+details.area{margin:2px 0}
+details.area summary{list-style:none;display:flex;align-items:center;gap:8px;padding:5px 6px;margin:0 -6px;border-radius:7px;cursor:pointer;font-size:14.5px;font-weight:500}
+details.area summary::-webkit-details-marker{display:none}
+details.area summary:hover{background:var(--soft)}
+details.area summary .car{transition:transform .15s;color:var(--ink3)}
+details.area[open] summary .car{transform:rotate(90deg)}
+details.area summary .n{margin-left:auto;font-size:12.5px;color:var(--ink3)}
+details.area .inner{padding-left:16px;border-left:2px solid var(--soft);margin:2px 0 6px 9px}
+.resetall{margin-top:14px;border:0;background:none;color:var(--r-fo);font-weight:600;padding:4px 0}
+
+/* ---------- home ---------- */
+.hero{padding:28px 30px 30px;margin-bottom:8px;border-radius:20px;background:linear-gradient(120deg,#FFF1DC 0%,#FDE7E4 38%,#E6F1EE 72%,#E5EDF9 100%)}
+.hero h1{font-size:clamp(30px,3.4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px;font-weight:700;max-width:22ch}
+.hero p{margin:0 0 22px;color:var(--ink2);font-size:17px;max-width:62ch}
+.sits{display:flex;flex-wrap:wrap;gap:10px}
+.sit{border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:10px 16px;font-size:15px;font-weight:500;display:flex;align-items:center;gap:8px}
+.sit[style]{background:var(--abg);border-color:transparent;color:var(--ac);font-weight:600}
+.sit[style] small{color:inherit;opacity:.65}
+.sit:hover{border-color:var(--ink)}
+.sit[style]:hover{border-color:var(--ac)}
+.sit small{color:var(--ink3);font-weight:500}
+.sit.dice{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sit.dice small{color:#C9D2D8}
+.sec{margin-top:36px}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:14px}
+.sec-h h2{margin:0;font-size:22px;letter-spacing:-.01em;padding-left:12px;border-left:5px solid var(--r-rah)}
+.sec-h p{margin:0;color:var(--ink2);font-size:14.5px}
+.sec-h .more{margin-left:auto;border:0;background:none;color:var(--r-fo);font-weight:600;padding:0}
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.area-t{background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--ac);border-radius:14px;padding:14px 18px 16px}
+.area-t h3{color:var(--ac)}
+.area-t .tchip{border-color:transparent;font-weight:500}
+.area-t .tchip:hover{background:var(--panel)!important;border-color:var(--ac)}
+.area-t .tchip i{color:inherit;opacity:.7}
+.area-t header{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+.area-t h3{margin:0;font-size:18px;cursor:pointer}
+.area-t h3:hover{text-decoration:underline;text-underline-offset:3px}
+.area-t header span{color:var(--ink3);font-size:13px}
+.area-t p{margin:0 0 10px;color:var(--ink2);font-size:14px}
+.tl{display:flex;flex-wrap:wrap;gap:6px}
+.tchip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 10px;font-size:13.5px}
+.tchip:hover{border-color:var(--ink3);background:var(--panel)}
+.tchip i{font-style:normal;color:var(--ink3);margin-left:4px;font-size:12px}
+
+/* ---------- results ---------- */
+.rh{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px}
+.rh .cnt{font-size:22px;font-weight:700;letter-spacing:-.01em;margin-right:6px}
+.achip{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:5px 8px 5px 12px;font-size:13.5px}
+.achip span{opacity:.7}
+.rh .sort{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink2)}
+.rh select{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--panel)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px 12px 20px;display:flex;flex-direction:column;gap:8px;cursor:pointer;text-align:left}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-radius:12px 0 0 12px;background:var(--rc)}
+.card:hover{border-color:var(--rc);box-shadow:0 4px 14px rgba(34,48,60,.08)}
+.card h4{color:var(--ink)}
+.card .role{font-size:12.5px;font-weight:600;color:var(--rc)}
+.card h4{margin:0;font-size:17.5px;line-height:1.25;letter-spacing:-.005em}
+.card .ex{margin:0;color:var(--ink2);font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:12.5px;border-radius:999px;padding:2px 9px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.pill.t{background:none;border:1px solid var(--line);color:var(--ink2);font-weight:500}
+.card footer{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:auto;padding-top:4px;font-size:12.5px;color:var(--ink3)}
+.badge{font-size:12px;font-weight:600;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.badge.k{background:var(--r-fo-bg);color:var(--r-fo)}
+.badge.o{background:var(--soft);color:var(--ink2);font-weight:500}
+.badge.p{background:#FFF;border:1px solid var(--r-fo);color:var(--r-fo)}
+.addb{white-space:nowrap;margin-left:auto;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:4px 9px;font-size:13px;font-weight:600;color:var(--ink)}
+.addb:hover{border-color:var(--ink)}
+.addb.in{background:var(--ink);color:#fff;border-color:var(--ink)}
+.morebar{display:flex;justify-content:center;margin:22px 0}
+.morebar button{border:1.5px solid var(--ink);background:var(--panel);border-radius:999px;padding:10px 22px;font-weight:600}
+.empty{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:28px;max-width:640px}
+.empty h3{margin:0 0 6px}
+.empty p{margin:0 0 12px;color:var(--ink2)}
+.hscroll{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(290px,1fr);gap:14px;overflow-x:auto;padding-bottom:6px}
+
+/* ---------- drawers ---------- */
+.scrim{position:fixed;inset:0;background:rgba(34,48,60,.5);z-index:40;opacity:0;pointer-events:none;transition:opacity .18s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:50%;left:50%;width:min(920px,94vw);max-height:90vh;background:var(--panel);z-index:50;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(34,48,60,.28);opacity:0;pointer-events:none;transform:translate(-50%,-47%) scale(.97);transition:opacity .18s,transform .2s ease-out}
+.drawer.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.dhead{padding:24px 32px 20px;background:var(--rbg);border-bottom:1px solid var(--line);position:relative}
+.dhead::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--rc)}
+.dclose{position:absolute;right:18px;top:16px;width:38px;height:38px;border-radius:19px;border:0;background:rgba(255,255,255,.7);font-size:20px}
+.dhead .role{font-weight:600;color:var(--rc);font-size:14px}
+.dhead h2{margin:4px 48px 10px 0;font-size:clamp(24px,2.6vw,32px);line-height:1.12;letter-spacing:-.015em}
+.dactions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.dactions button,.dactions a{border:1.5px solid var(--ink);background:var(--panel);border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;text-decoration:none;color:var(--ink)}
+.dactions .pri{background:var(--ink);color:#fff}
+.dbody{overflow:auto;padding:24px 32px 40px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:26px}
+.tile{background:var(--paper);border-radius:10px;padding:10px 14px;font-size:14.5px}
+.tile h5{margin:0 0 3px;font-size:12.5px;color:var(--ink2);font-weight:600}
+.tile div{white-space:pre-line}
+.read{font-family:var(--read);font-size:17px;line-height:1.62;max-width:68ch}
+.read h3{font-family:var(--ui);font-size:18px;margin:28px 0 8px;letter-spacing:-.005em}
+.read h3:first-child{margin-top:0}
+.read p{margin:0 0 10px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{position:relative;padding-left:40px;margin-bottom:12px}
+.steps li .num{position:absolute;left:0;top:2px;width:27px;height:27px;border-radius:14px;background:var(--rc);color:#fff;font-family:var(--ui);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.qs{margin:0;padding-left:22px}
+.qs li{margin-bottom:6px}
+.note{background:var(--paper);border-left:4px solid var(--rc);padding:12px 16px;border-radius:0 10px 10px 0}
+.src{font-family:var(--ui);font-size:13.5px;color:var(--ink2);margin-top:30px;padding-top:14px;border-top:1px solid var(--line)}
+.sim{margin-top:34px;font-family:var(--ui)}
+.sim h3{font-size:18px;margin:0 0 10px}
+.sim .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+
+.stars{color:#B7791F;font-weight:600;font-size:12.5px;white-space:nowrap}
+.stars i{font-style:normal;color:var(--ink3);font-weight:500}
+.stars.big{font-size:15px;margin-left:8px}
+.dactions .fbbtn{background:#B7791F;border-color:#B7791F;color:#fff}
+.fbl{list-style:none;margin:0;padding:0;font-family:var(--read)}
+.fbl li{background:#FBF5E8;border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.fbh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-family:var(--ui);font-size:13.5px;color:var(--ink2);margin-bottom:4px}
+.fbh b{color:var(--ink);font-size:14.5px}
+.fbl p{margin:0 0 4px;font-size:16px}
+.fbe{font-family:var(--ui);font-size:14px;color:var(--ink2)}
+/* ---------- plan (összerakó) ---------- */
+.plan .dhead{--rc:var(--ink);--rbg:var(--paper)}
+.ringbox{display:flex;align-items:center;gap:26px;margin-bottom:22px}
+.ringbox .tot{font-size:15px;color:var(--ink2)}
+.ringbox .tot b{display:block;font-size:30px;color:var(--ink);letter-spacing:-.02em}
+.ringbox .warn{color:#A4472B;font-weight:600}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;border-left:6px solid var(--rc)}
+.plist li .t{flex:1}
+.plist li .t b{display:block;font-size:15.5px;cursor:pointer}
+.plist li .t span{font-size:13px;color:var(--ink2)}
+.plist li button{border:0;background:var(--soft);border-radius:7px;width:30px;height:30px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--ink2);margin-bottom:16px}
+.legend span{display:flex;align-items:center;gap:6px}
+
+/* ---------- print ---------- */
+#print{display:none}
+@media print{
+  body>*:not(#print){display:none!important}
+  #print{display:block;font-family:var(--read);color:#000}
+  #print .pc{page-break-after:always;padding:0 4mm}
+  #print .pc:last-child{page-break-after:auto}
+  #print h1{font-family:var(--ui);font-size:22pt;margin:0 0 4pt}
+  #print .pm{font-family:var(--ui);font-size:10pt;color:#333;margin-bottom:10pt}
+  #print h3{font-family:var(--ui);font-size:12pt;margin:12pt 0 4pt}
+  #print p,#print li{font-size:11pt;line-height:1.45;margin:0 0 4pt}
+  #print .ptile{font-family:var(--ui);font-size:10pt;margin:0 0 3pt}
+}
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr;padding:16px}
+  .side{position:static;max-height:none;display:none}
+  .side.open{display:block}
+  .top-in{flex-wrap:wrap;padding:10px 16px;gap:10px}
+  .search{order:3;flex-basis:100%;max-width:none}
+  .filtbtn{display:inline-flex!important}
+  .dhead,.dbody{padding-left:22px;padding-right:20px}
+}
+.filtbtn{display:none;border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 14px;font-weight:600}
+
+/* ---------- zár ---------- */
+.lock{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(120deg,#FFF1DC 0%,#FDE7E4 38%,#E6F1EE 72%,#E5EDF9 100%)}
+.lock[hidden]{display:none}
+.lock form{background:var(--panel);border-radius:20px;padding:34px 34px 28px;width:min(440px,100%);box-shadow:0 24px 60px rgba(34,48,60,.16)}
+.lock h1{margin:14px 0 6px;font-size:28px;letter-spacing:-.02em;line-height:1.1}
+.lock p{margin:0 0 18px;color:var(--ink2)}
+.lock input{width:100%;height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px}
+.lock input:focus{outline:none;border-color:var(--r-fo);box-shadow:0 0 0 3px rgba(46,125,116,.18)}
+.lock button{margin-top:12px;width:100%;height:48px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;font-size:16px}
+.lock button[disabled]{opacity:.6}
+.lock .err{color:#A4472B;font-weight:600;min-height:22px;margin:10px 0 0;font-size:14.5px}
+.lock .rem{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:var(--ink2)}
+.lock .rem input{width:17px;height:17px;accent-color:var(--r-fo)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- fejléc-gombok ---------- */
+.topbtn{display:flex;align-items:center;gap:8px;height:46px;padding:0 16px;border-radius:23px;border:1.5px solid var(--line);background:var(--panel);font-weight:600;white-space:nowrap}
+.topbtn:hover{border-color:var(--ink3)}
+.topbtn.newb{background:var(--r-fo);border-color:var(--r-fo);color:#fff}
+.topbtn.sugg{background:#FBF1E4;border-color:#E9C48F;color:#8A5A12}
+.topbtn[hidden]{display:none}
+.umenu{position:relative}
+.umenu .topbtn{padding:0 12px 0 6px}
+.avatar{width:34px;height:34px;border-radius:17px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.umenu ul{position:absolute;right:0;top:52px;list-style:none;margin:0;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(34,48,60,.14);min-width:230px;z-index:30}
+.umenu ul[hidden]{display:none}
+.umenu li button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 12px;border-radius:8px;font-size:14.5px}
+.umenu li button:hover{background:var(--soft)}
+.umenu li.who{padding:8px 12px 10px;font-size:13px;color:var(--ink2);border-bottom:1px solid var(--line);margin-bottom:4px}
+.umenu li.who b{display:block;color:var(--ink);font-size:14.5px}
+
+/* ---------- belépés ---------- */
+.lock .step[hidden]{display:none}
+.lock .code{letter-spacing:8px;font-size:24px;text-align:center;font-weight:700}
+.lock .link{background:none;border:0;color:var(--r-fo);font-weight:600;margin-top:10px;width:auto;height:auto;padding:0;font-size:14px}
+.lock .ok{color:var(--r-fo);font-weight:600;min-height:22px;margin:10px 0 0;font-size:14.5px}
+
+/* ---------- státusz-jelvények ---------- */
+.badge.j{background:#FBF1E4;color:#8A5A12}
+.badge.a{background:#EEE;color:#666}
+
+/* ---------- visszajelzés-űrlap ---------- */
+.fbform{background:#FBF5E8;border-radius:12px;padding:16px 18px;margin:6px 0 18px;font-family:var(--ui)}
+.fbform[hidden]{display:none}
+.fbform .row{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-bottom:12px}
+.fbform label.chk{display:flex;align-items:center;gap:8px;font-weight:600}
+.fbform label.chk input{width:18px;height:18px;accent-color:var(--r-fo)}
+.starin{display:flex;gap:2px}
+.starin button{border:0;background:none;font-size:26px;line-height:1;color:#D9CBA8;padding:0 2px}
+.starin button.on{color:#B7791F}
+.fbform input[type=text],.fbform textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;background:#fff}
+.fbform textarea{min-height:90px;resize:vertical}
+.fbform .acts{display:flex;gap:8px;margin-top:10px}
+.fbform .acts button{border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:8px 16px;font-weight:600}
+.fbform .acts .pri{background:var(--ink);color:#fff}
+.fbl li.hid{opacity:.55}
+.fbl .fbx{margin-left:auto;display:flex;gap:6px}
+.fbl .fbx button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:2px 8px;font-size:12.5px;font-family:var(--ui)}
+
+/* ---------- kártya-űrlap ---------- */
+.cform{font-family:var(--ui)}
+.cform .f{margin-bottom:16px}
+.cform .f>label,.cform .f>.lbl{display:block;font-weight:600;font-size:14.5px;margin-bottom:6px}
+.cform .f small{display:block;color:var(--ink3);font-size:12.5px;margin-top:4px;font-weight:400}
+.cform input[type=text],.cform select,.cform textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;background:#fff}
+.cform textarea{min-height:80px;resize:vertical}
+.cform textarea.big{min-height:170px}
+.cform .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.cform .chips{display:flex;flex-wrap:wrap;gap:6px}
+.cform .chips label{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;cursor:pointer;background:#fff}
+.cform .chips input{accent-color:var(--r-fo)}
+.cform .chips label:has(input:checked){border-color:var(--r-fo);background:var(--r-fo-bg)}
+.cform .tgroup{margin-bottom:8px}
+.cform .tgroup b{display:block;font-size:13px;margin:6px 0 5px}
+.cform .err{color:#A4472B;font-weight:600;min-height:20px}
+.cform .ed{background:var(--paper);border-radius:12px;padding:14px 16px 2px;margin-bottom:16px}
+.formfoot{display:flex;gap:10px;align-items:center;padding:14px 32px;border-top:1px solid var(--line);background:var(--panel)}
+.formfoot button{border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:9px 18px;font-weight:600}
+.formfoot .pri{background:var(--ink);color:#fff}
+.formfoot .pri[disabled]{opacity:.6}
+
+/* ---------- értesítés ---------- */
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;font-weight:600;z-index:200;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.toast.bad{background:#A4472B}
+.loading{padding:60px 0;text-align:center;color:var(--ink2);font-size:17px}
+@media (max-width:900px){.topbtn span.lbl{display:none}}
+
+/* ---------- DSZP Blazepod ---------- */
+.card{padding-top:0;overflow:hidden}.card::before{z-index:1}
+.thumb{margin:0 -16px 4px -20px;position:relative;aspect-ratio:16/9;background:var(--soft)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb i{position:absolute;right:8px;bottom:8px;background:#22303Ce0;color:#fff;border-radius:6px;padding:1px 8px;font:600 12.5px var(--ui)}
+.thumb b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#fffffff0;display:grid;place-items:center;padding-left:4px}
+.thumb.no{display:grid;place-items:center;color:var(--ink2);font-size:14px}
+video{width:100%;aspect-ratio:16/9;display:block;border-radius:12px;background:#22303C;margin-bottom:12px}
+.vnote{font-size:13.5px;color:#8A5A12;margin:0 0 20px}
+.app{margin:0 0 10px;font-family:var(--ui);font-size:15.5px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.app div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;padding:8px 14px}.app div+div{border-top:1px solid var(--line)}
+.app dt{color:var(--ink2)}.app dd{margin:0;font-weight:600}
+.proba{background:#FBF1E4;color:#8A5A12;text-align:center;font-size:14px;font-weight:500;padding:7px 16px}
+.badge.u{background:#FBF1E4;color:#8A5A12}
+.cform label.f{display:block;font-weight:600;margin-bottom:14px}.cform input[type=text],.cform textarea,.cform select{display:block;width:100%;margin-top:5px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;font-weight:400;background:#fff}
+.cform textarea{min-height:90px}
+.hero h1{max-width:none}.brand b{display:block;text-align:left}
+@media(max-width:900px){.sec-h{flex-wrap:wrap;gap:4px 14px}.sec-h h2{white-space:nowrap}.brand span{display:none}.topbtn .lbl{display:inline}.dhead h2{margin-right:44px}.hero{padding:22px 20px}}
+</style></head><body>
+<div class="proba">Próbaváltozat. A megjegyzéseidet csak a saját böngésződ jegyzi meg.</div>
+<header class="top"><div class="top-in">
+  <button class="brand" id="home" aria-label="Kezdőlap"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="16" fill="#22303C"/><circle cx="19" cy="19" r="9" fill="none" stroke="#4FC3F7" stroke-width="4"/></svg><div><b>DSZP Blazepod</b><span>videók és gyakorlatok tesiórára</span></div></button>
+  <div class="search" id="sbox"><svg class="ico" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><label for="q" class="vh">Keresés</label><input id="q" type="search" autocomplete="off" placeholder="Keress bármire: váltófutás, udvar, töltés…"><button class="clr" id="qclr" aria-label="Keresés törlése">✕</button></div>
+  <button class="filtbtn" id="filtbtn">Szűrők</button>
+  <button class="topbtn newb" id="newbtn">+ <span class="lbl">Új ötlet</span></button>
+</div></header>
+<div class="wrap"><aside class="side" id="side" aria-label="Szűrők"></aside><main id="main"><div class="loading">Kártyák betöltése…</div></main></div>
+<div class="scrim" id="scrim"></div>
+<section class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle"></section>
+<div class="toast" id="toast" role="status"></div>
+<script type="module">
+/* Adatréteg: a próbában kartyak.json és localStorage. Élesben ezt a négy függvényt kell Supabase-re cserélni. */
+const KEY = "dszp-blazepod-proba";
+const store = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {fb:[],sajat:[]}; } catch(e) { return {fb:[],sajat:[]}; } };
+const save = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch(e) { return false; } };
+const api = {
+  async cards() { const r = await fetch("kartyak.json"); if (r.status === 404) throw new Error("Az oldal még készül, a kártyák hamarosan felkerülnek."); if (!r.ok) throw new Error("A kártyák nem töltődtek be."); return (await r.json()).concat(store().sajat); },
+  async feedback() { return store().fb; },
+  async addFeedback(f) { const s = store(); s.fb.push({...f, id:Date.now(), d:new Date().toISOString()}); return save(s); },
+  async delFeedback(id) { const s = store(); s.fb = s.fb.filter(f=>f.id!==id); return save(s); },
+  async addCard(c) { const s = store(); s.sajat.push({...c, id:Date.now()}); return save(s); },
+};
+const videoUrl = c => `video/${c.slug}.mp4`, kepUrl = c => `kep/${c.slug}.jpg`;
+
+const $ = id => document.getElementById(id);
+const norm = s => (s||"").toString().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const esc = s => (s??"").toString().replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const lines = s => (s||"").split(/\n+/).map(x=>x.trim()).filter(Boolean);
+const ido = s => Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+let toastT; function toast(m, bad) { const t=$("toast"); t.textContent=m; t.classList.toggle("bad",!!bad); t.classList.add("on"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("on"),3500); }
+
+const TIP = { "Kezdd itt":["#B26B12","#FBF1E4"], "Alsós gyakorlat":["#2E7D74","#E6F2F0"], "Felsős és gimis gyakorlat":["#6B4F8E","#EFEAF5"] };
+const KOR = {"Alsó":"Alsó tagozat","Felső":"Felső tagozat","Gimi":"Gimnázium"};
+const HELY = ["Tornaterem","Udvar","Tornaszoba","Tanterem"];
+const CEL = ["Bemelegítés","Játék, verseny","Ügyesség","Labdás","Erőnlét, mérés"];
+const FACETS = [
+  {key:"korosztaly", title:"Korosztály", vals:Object.keys(KOR), lbl:v=>KOR[v]},
+  {key:"helyszin", title:"Helyszín", vals:HELY},
+  {key:"cel", title:"Mire jó", vals:CEL},
+  {key:"tipus", title:"Típus", vals:Object.keys(TIP)},
+  {key:"proba", title:"Kipróbálva", vals:["igen"], lbl:()=>"Csak a kipróbáltak"},
+];
+const SITS = [
+  ["Most használom először",{tipus:["Kezdd itt"]},"#B26B12","#FBF1E4"],
+  ["Alsó, tornaterem",{tipus:["Alsós gyakorlat"],helyszin:["Tornaterem"]},"#2F6DB5","#E3ECF8"],
+  ["Alsó, udvar",{tipus:["Alsós gyakorlat"],helyszin:["Udvar"]},"#2F8F4E","#E2F2E6"],
+  ["Alsó, tornaszoba",{tipus:["Alsós gyakorlat"],helyszin:["Tornaszoba"]},"#B8417A","#F8E3ED"],
+  ["Felső és gimi",{tipus:["Felsős és gimis gyakorlat"]},"#6B4F8E","#EFEAF5"],
+];
+let CARDS=[], FB=[], state={q:"",f:{}}, openId=null, star=0, lastFocus=null;
+const fbOf = c => FB.filter(f=>f.card===c.id);
+const tried = c => c.kiprobalva || fbOf(c).some(f=>f.tried);
+const valOf = (c,k) => k==="proba" ? (tried(c)?["igen"]:[]) : k==="tipus" ? [c.tipus] : (c[k]||[]);
+const text = c => norm([c.cim,c.tipus,c.rovid,c.feladat,c.podok_helye,c.mondd,c.figyelj,c.hibak,c.variaciok,c.inditas,...(c.app||[]),...c.korosztaly.map(k=>KOR[k]),...c.helyszin,...c.cel].join(" "));
+const match = (c,ex) => norm(state.q).split(/\s+/).filter(Boolean).every(t=>text(c).includes(t)) && FACETS.every(F=>F.key===ex || !state.f[F.key]?.length || state.f[F.key].some(v=>valOf(c,F.key).includes(v)));
+const active = () => state.q.trim() || Object.values(state.f).some(v=>v.length);
+const stars = c => { const r=fbOf(c).map(f=>f.r).filter(Boolean); return r.length?`<span class="stars">★ ${(r.reduce((a,b)=>a+b,0)/r.length).toFixed(1).replace(".",",")} <i>(${r.length})</i></span>`:""; };
+const badges = c => (c.statusz==="javaslat"?'<span class="badge j">Javaslat</span>':"")+(tried(c)?'<span class="badge p">✓ Kipróbálva</span>':c.tipus==="Kezdd itt"?"":'<span class="badge u">Még nem próbáltuk ki</span>')+stars(c);
+const pills = c => [...(c.korosztaly.length===3?["Mindenkinek"]:c.korosztaly.map(k=>KOR[k])),...c.helyszin,...(c.podok&&c.tipus!=="Kezdd itt"?[c.podok+" pod"]:[])];
+
+function cardHTML(c) { return `<article class="card" style="--rc:${TIP[c.tipus][0]}" data-id="${c.id}" tabindex="0" role="button" aria-label="${esc(c.cim)}">
+  ${c.slug?`<div class="thumb"><img src="${kepUrl(c)}" alt="" loading="lazy"><b><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 1l13 8-13 8z" fill="#22303C"/></svg></b><i>${ido(c.hossz)}</i></div>`:'<div class="thumb no">Még nincs videó</div>'}
+  <div class="role">${esc(c.tipus)}</div><h4>${esc(c.cim)}</h4><div class="meta">${pills(c).map(p=>`<span class="pill">${esc(p)}</span>`).join("")}</div>
+  <p class="ex">${esc(c.rovid)}</p><footer>${badges(c)}</footer></article>`; }
+function renderSide() {
+  $("side").innerHTML = FACETS.map(F=>`<div class="fg"><h3>${F.title}</h3>${F.vals.map(v=>{ const n=CARDS.filter(c=>match(c,F.key)&&valOf(c,F.key).includes(v)).length; return `<label class="opt${n?"":" zero"}"><input type="checkbox" data-k="${F.key}" data-v="${esc(v)}"${state.f[F.key]?.includes(v)?" checked":""}><span>${esc(F.lbl?F.lbl(v):v)}</span><span class="n">${n}</span></label>`; }).join("")}</div>`).join("") + (active()?'<button class="resetall" data-reset>Minden szűrő törlése</button>':"");
+}
+const sec = (h,p,cs) => cs.length?`<section class="sec"><div class="sec-h"><h2>${h}</h2><p>${p}</p></div><div class="grid">${cs.map(cardHTML).join("")}</div></section>`:"";
+function render() {
+  renderSide(); $("sbox").classList.toggle("has",!!state.q);
+  const by = t => CARDS.filter(c=>c.tipus===t);
+  if (!active()) $("main").innerHTML = `<section class="hero"><h1>DSZP Blazepod</h1><p>Válaszd ki, kivel és hol tartod az órát, nézd meg a videót, és a kártya alapján állítsd be az appot.</p><div class="sits">${SITS.map((s,i)=>`<button class="sit" data-sit="${i}" style="--ac:${s[2]};--abg:${s[3]}">${s[0]} <small>${CARDS.filter(c=>Object.entries(s[1]).every(([k,v])=>v.some(x=>valOf(c,k).includes(x)))).length}</small></button>`).join("")}</div></section>`
+    + sec("Kezdd itt","Három rövid videó, összesen négy perc.",by("Kezdd itt")) + sec("Alsósoknak","Az első három részletes, helyszínre szabott gyakorlat.",by("Alsós gyakorlat")) + sec("Felsősöknek és gimiseknek","Rövid ötletek célok szerint.",by("Felsős és gimis gyakorlat"));
+  else {
+    const r = CARDS.filter(c=>match(c)); const chips = (state.q.trim()?`<button class="achip" data-unq>„${esc(state.q.trim())}” <span>✕</span></button>`:"")+FACETS.flatMap(F=>(state.f[F.key]||[]).map(v=>`<button class="achip" data-unk="${F.key}" data-unv="${esc(v)}">${esc(F.lbl?F.lbl(v):v)} <span>✕</span></button>`)).join("");
+    $("main").innerHTML = `<div class="rh"><span class="cnt">${r.length} kártya</span>${chips}</div>` + (r.length?`<div class="grid">${r.map(cardHTML).join("")}</div>`:'<div class="empty"><h3>Ezekkel a feltételekkel nincs kártya</h3><p>Vegyél ki egy szűrőt, vagy keress rövidebb szóra.</p><button class="sit" data-reset>Minden szűrő törlése</button></div>');
+  }
+}
+const steps = s => { const L=lines(s); return L.length>1&&L.every(l=>/^\d+\.\s/.test(l)) ? `<ol class="steps">${L.map(l=>`<li><span class="num">${parseInt(l)}</span>${esc(l.replace(/^\d+\.\s/,""))}</li>`).join("")}</ol>` : L.map(l=>`<p>${esc(l)}</p>`).join(""); };
+const list = s => { const L=lines(s); return L.length>1?`<ul class="qs">${L.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:`<p>${esc(L[0])}</p>`; };
+const appHTML = a => `<dl class="app">${a.map(x=>{ const i=x.indexOf(": "); return `<div><dt>${esc(i<0?"Elrendezés":x.slice(0,i))}</dt><dd>${esc(i<0?x:x.slice(i+2))}</dd></div>`; }).join("")}</dl>`;
+function fbHTML(c) { const L=fbOf(c); return L.length?`<ul class="fbl">${L.map(f=>`<li><div class="fbh"><b>Te</b><span>${new Date(f.d).toLocaleDateString("hu-HU")}</span>${f.r?`<span class="stars">${"★".repeat(f.r)}${"☆".repeat(5-f.r)}</span>`:""}${f.tried?'<span class="badge p">✓ Kipróbálta</span>':""}${f.o?`<span>${esc(f.o)}</span>`:""}<span class="fbx"><button data-fbdel="${f.id}">Törlés</button></span></div>${lines(f.m).map(l=>`<p>${esc(l)}</p>`).join("")}</li>`).join("")}</ul>`:'<p class="fbe">Még senki nem írt róla. Ha kipróbáltad, írd meg, hogy ment: segítesz vele a következőnek.</p>'; }
+function show(html,col) {
+  const d=$("drawer"); d.style.setProperty("--rc",col[0]); d.style.setProperty("--rbg",col[1]); d.innerHTML=html;
+  if(!d.classList.contains("on")) lastFocus=document.activeElement;
+  d.classList.add("on"); $("scrim").classList.add("on"); document.body.style.overflow="hidden"; setTimeout(()=>d.querySelector("[data-close]")?.focus(),30);
+}
+const setHash = h => { try { history.replaceState(null,"",h?"#"+h:location.pathname+location.search); } catch(e) {} };
+function openCard(id) {
+  const c=CARDS.find(x=>x.id===id); if(!c) return; openId=id; star=0;
+  const S=(h,x)=>x?`<h3>${h}</h3>${x}`:"";
+  show(`<div class="dhead"><button class="dclose" data-close aria-label="Bezárás">✕</button><div class="role">${esc(c.tipus)}</div><h2 id="dtitle">${esc(c.cim)}</h2><div class="meta">${[...pills(c),...(c.letszam?[c.letszam]:[]),...c.cel].map(p=>`<span class="pill">${esc(p)}</span>`).join("")}</div>
+    <div class="dactions"><button class="fbbtn" data-fbopen>✎ Kipróbáltam / megjegyzést írok</button><span class="meta" style="align-items:center">${badges(c)}</span></div></div>
+    <div class="dbody">${c.slug?`<video controls playsinline preload="metadata" poster="${kepUrl(c)}" src="${videoUrl(c)}"></video>`:""}${c.allapot?`<p class="vnote">${esc(c.allapot)}</p>`:""}
+    <div class="read">${S("Feladat",steps(c.feladat))}${S("App-beállítás",c.app?.length?appHTML(c.app):"")}${S("Podok helye",c.podok_helye&&steps(c.podok_helye))}${S("Mit mondj a gyerekeknek",c.mondd&&list(c.mondd))}${S("Indítás és menet",c.inditas&&steps(c.inditas))}${S("Mire figyelj",c.figyelj&&`<div class="note">${lines(c.figyelj).map(l=>`<p>${esc(l)}</p>`).join("")}</div>`)}${S("Ha valami nem megy",c.hibak&&list(c.hibak))}${S("Variációk",c.variaciok&&list(c.variaciok))}
+    ${c.tipus==="Kezdd itt"?"":'<h3>Óra után</h3><p>Nézd meg az appban a podok töltöttségét, és ha alacsony, tedd őket töltőre.</p>'}
+    <h3 id="fbhead">Kollégák tapasztalatai</h3>
+    <form class="fbform" id="fbform" hidden><div class="row"><label class="chk"><input type="checkbox" id="fbtried" checked> Kipróbáltam</label><div class="starin" id="fbstars" role="group" aria-label="Értékelés">${[1,2,3,4,5].map(i=>`<button type="button" data-star="${i}" aria-label="${i} csillag">★</button>`).join("")}</div></div>
+    <div class="row"><input type="text" id="fbgrade" maxlength="40" aria-label="Osztály" placeholder="Melyik osztállyal? (pl. 3.b)"></div><textarea id="fbtext" maxlength="3000" aria-label="Megjegyzés" placeholder="Hogy ment? Mire figyeljen, aki legközelebb csinálja?"></textarea><div class="acts"><button class="pri" type="submit">Elküldöm</button><button type="button" data-fbcancel>Mégse</button></div></form>
+    <div id="fblist">${fbHTML(c)}</div></div></div>`, TIP[c.tipus]);
+  setHash(c.slug||"");
+}
+function openForm() {
+  openId=null; const opt=a=>a.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join("");
+  show(`<div class="dhead"><button class="dclose" data-close aria-label="Bezárás">✕</button><div class="role">Új ötlet</div><h2 id="dtitle">Oszd meg a kollégákkal!</h2><p style="margin:0;color:var(--ink2)">Videó nem kell hozzá. Élesben egy szerkesztő átnézi, és utána mindenki látja.</p></div>
+  <div class="dbody"><form class="cform" id="cform"><label class="f">Cím<input type="text" id="n_cim" maxlength="80" required></label><label class="f">Kiknek<select id="n_tip">${opt([["Alsós gyakorlat","Alsósoknak"],["Felsős és gimis gyakorlat","Felsősöknek és gimiseknek"]])}</select></label><label class="f">Helyszín<select id="n_hely">${opt(HELY.map(h=>[h,h]))}</select></label><label class="f">Mire jó<select id="n_cel">${opt(CEL.map(h=>[h,h]))}</select></label><label class="f">Mi a feladat?<textarea id="n_fel" required maxlength="3000"></textarea></label><label class="f">Podok helye<textarea id="n_pod" maxlength="2000"></textarea></label><label class="f">App-beállítás, soronként egy<textarea id="n_app" maxlength="1000" placeholder="Stations: 3"></textarea></label><div class="dactions"><button class="pri" type="submit">Beküldöm</button><button type="button" data-close>Mégse</button></div></form></div>`, TIP["Alsós gyakorlat"]);
+}
+function closeAll() { const d=$("drawer"); d.querySelector("video")?.pause(); d.classList.remove("on"); $("scrim").classList.remove("on"); document.body.style.overflow=""; if(openId) setHash(""); openId=null; lastFocus?.focus?.(); }
+async function reload() { [CARDS,FB] = await Promise.all([api.cards(),api.feedback()]); }
+
+$("q").addEventListener("input",e=>{ state.q=e.target.value; render(); });
+$("side").addEventListener("change",e=>{ const {k,v}=e.target.dataset; if(!k) return; const s=new Set(state.f[k]); e.target.checked?s.add(v):s.delete(v); state.f[k]=[...s]; render(); });
+$("scrim").addEventListener("click",closeAll);
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&$("drawer").classList.contains("on")) closeAll(); if((e.key==="Enter"||e.key===" ")&&e.target.matches?.(".card")) { e.preventDefault(); openCard(+e.target.dataset.id); } });
+document.addEventListener("submit",async e=>{ e.preventDefault();
+  if(e.target.id==="fbform") { const m=$("fbtext").value.trim(), t=$("fbtried").checked; if(!m&&!t&&!star) return toast("Jelöld be, hogy kipróbáltad, adj csillagot, vagy írj pár szót.",true);
+    const id=openId, ok=await api.addFeedback({card:id,tried:t,r:star||null,o:$("fbgrade").value.trim(),m}); if(!ok) return toast("Ez a böngésző most nem enged menteni.",true); await reload(); render(); openCard(id); $("fbhead").scrollIntoView(); toast("Köszönjük, elmentve!"); }
+  if(e.target.id==="cform") { const tip=$("n_tip").value, fel=$("n_fel").value.trim(), cim=$("n_cim").value.trim(); if(!cim||!fel) return toast("A cím és a feladat kell.",true);
+    const ok=await api.addCard({slug:"",cim,tipus:tip,korosztaly:tip==="Alsós gyakorlat"?["Alsó"]:["Felső","Gimi"],helyszin:[$("n_hely").value],cel:[$("n_cel").value],rovid:lines(fel)[0],feladat:fel,podok_helye:$("n_pod").value.trim(),app:lines($("n_app").value),statusz:"javaslat"}); if(!ok) return toast("Ez a böngésző most nem enged menteni.",true); await reload(); closeAll(); render(); toast("Köszönjük, az ötleted felkerült a javaslatok közé."); }
+});
+document.addEventListener("click",async e=>{ const t=e.target.closest("button,[data-id]"); if(!t) return; const d=t.dataset;
+  if(t.id==="home") { state={q:"",f:{}}; $("q").value=""; render(); scrollTo(0,0); }
+  else if(t.id==="qclr"||"unq" in d) { state.q=""; $("q").value=""; render(); }
+  else if(t.id==="filtbtn") $("side").classList.toggle("open");
+  else if(t.id==="newbtn") openForm();
+  else if("close" in d) closeAll();
+  else if("reset" in d) { state={q:"",f:{}}; $("q").value=""; render(); }
+  else if(d.sit) { state={q:"",f:structuredClone(SITS[+d.sit][1])}; $("q").value=""; render(); scrollTo(0,0); }
+  else if(d.unk) { state.f[d.unk]=state.f[d.unk].filter(v=>v!==d.unv); render(); }
+  else if("fbopen" in d) { $("fbform").hidden=false; $("fbform").scrollIntoView({block:"center"}); $("fbtext").focus({preventScroll:true}); }
+  else if("fbcancel" in d) $("fbform").hidden=true;
+  else if(d.star) { star=+d.star===star?0:+d.star; document.querySelectorAll("#fbstars button").forEach(b=>b.classList.toggle("on",+b.dataset.star<=star)); }
+  else if(d.fbdel) { const id=openId; await api.delFeedback(+d.fbdel); await reload(); render(); openCard(id); toast("Törölve."); }
+  else if(d.id) openCard(+d.id);
+});
+const fromHash = () => { const c=CARDS.find(c=>c.slug&&c.slug===location.hash.slice(1)); if(c) openCard(c.id); };
+addEventListener("hashchange",fromHash);
+reload().then(()=>{ render(); fromHash(); }).catch(e=>{ $("main").innerHTML=`<div class="empty"><h3>Most nincsenek kártyák</h3><p>${esc(e.message)}</p></div>`; });
+</script></body></html>
