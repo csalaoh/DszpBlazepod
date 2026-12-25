@@ -389,6 +389,7 @@ async function makeApi() {
     async setAppban(id, van) { if (!van) return chk(await sb.from("bp_appban").delete().eq("card_id", id)); const { error } = await sb.from("bp_appban").insert({ card_id:id }); if (error && error.code !== "23505") throw error; },
     async addCard(c) { chk(await sb.from("bp_cards").insert(c)); },
     async setStatus(id, statusz) { chk(await sb.from("bp_cards").update({ statusz }).eq("id", id)); },
+    async setHossz(slug, hossz) { chk(await sb.from("bp_cards").update({ hossz }).eq("slug", slug)); },
     async kepek(slugs) { if (!slugs.length) return {}; const d = chk(await sb.storage.from(TAR).createSignedUrls(slugs.map(s => `kep/${s}.jpg`), 43200)); return Object.fromEntries(d.filter(x => x.signedUrl).map(x => [x.path.slice(4, -4), x.signedUrl])); },
     async video(slug) { return chk(await sb.storage.from(TAR).createSignedUrl(`video/${slug}.mp4`, 14400)).signedUrl; },
     async upload(path, file) { chk(await sb.storage.from(TAR).upload(path, file, { upsert: true, contentType: file.type, cacheControl: "3600" })); },
@@ -433,9 +434,9 @@ const tried = c => c.kiprobalva || fbOf(c).some(f=>f.tried);
 const appNev = c => c.tipus==="Kezdd itt" ? "" : c.app_nev || (c.app?.length ? "DSZP "+c.cim : "");
 /* A videók létrehozós része másodpercben, a videó teljes hosszával (d) azonosítva: új változatnál új sor kell, ismeretlen hossznál nem ugrunk. */
 const LETREHOZAS = {
-  fenyvalto:[{d:278,r:[27.5,77.6]}],
-  fenyvonat:[{d:263,r:[30.4,77.3]}],
-  dzsungeltura:[{d:282,r:[35.5,83.4]}],
+  fenyvalto:[{d:278,r:[27.5,77.6]},{d:303.3,r:[27.6,83.3]}],
+  fenyvonat:[{d:263,r:[30.4,77.3]},{d:281.6,r:[30.3,82.3]}],
+  dzsungeltura:[{d:282,r:[35.5,83.4]},{d:291.6,r:[35.5,88]}],
 };
 const kihagy = (c,d=c.hossz) => !APPBAN[c.id] ? [] : (LETREHOZAS[c.slug]||[]).filter(x=>Math.abs(x.d-d)<1).map(x=>x.r).slice(0,1);
 const hossz = c => Math.round(c.hossz - kihagy(c).reduce((a,[k,v])=>a+v-k,0));
@@ -547,9 +548,10 @@ document.addEventListener("click",async e=>{ const t=e.target.closest("button,[d
 const fromHash = () => { const c=CARDS.find(c=>c.slug&&c.slug===location.hash.slice(1)); if(c) openCard(c.id); };
 addEventListener("hashchange",fromHash);
 document.addEventListener("click",e=>{ if(!e.target.closest(".umenu")) $("umenu").hidden=true; });
+const videoHossz = f => new Promise(r=>{ const v=document.createElement("video"), u=URL.createObjectURL(f), k=x=>{ clearTimeout(t); URL.revokeObjectURL(u); r(x); }, t=setTimeout(()=>k(0),8000); v.preload="metadata"; v.onloadedmetadata=()=>k(Math.round(v.duration)||0); v.onerror=()=>k(0); v.src=u; });
 /* Szerkesztői feltöltés: a fájl neve a kártya slug-ja, pl. fenyvalto.mp4 és fenyvalto.jpg */
 $("mediafile").addEventListener("change",async e=>{ const fs=[...e.target.files]; e.target.value=""; const jo=new Set(CARDS.map(c=>c.slug).filter(Boolean)); let n=0; const kimaradt=[];
-  for(const f of fs) { const m=f.name.match(/^([a-z0-9-]+)\.(mp4|jpg)$/); if(!m||!jo.has(m[1])) { kimaradt.push(f.name); continue; } toast(`Feltöltés: ${n+1} / ${fs.length}, ${f.name}`); try { await api.upload((m[2]==="mp4"?"video/":"kep/")+f.name,f); n++; if(m[2]==="jpg") delete KEPEK[m[1]]; } catch(err) { kimaradt.push(f.name+" ("+errMsg(err)+")"); } }
+  for(const f of fs) { const m=f.name.match(/^([a-z0-9-]+)\.(mp4|jpg)$/); if(!m||!jo.has(m[1])) { kimaradt.push(f.name); continue; } toast(`Feltöltés: ${n+1} / ${fs.length}, ${f.name}`); try { await api.upload((m[2]==="mp4"?"video/":"kep/")+f.name,f); n++; if(m[2]==="jpg") delete KEPEK[m[1]]; else { const h=await videoHossz(f); if(h) await api.setHossz(m[1],h); } } catch(err) { kimaradt.push(f.name+" ("+errMsg(err)+")"); } }
   await tryDo(reload); render(); toast(`${n} fájl feltöltve.`+(kimaradt.length?" Kimaradt: "+kimaradt.join(", "):""),!!kimaradt.length); });
 
 /* Belépés */
