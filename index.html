@@ -348,8 +348,22 @@ video{width:100%;aspect-ratio:16/9;display:block;border-radius:12px;background:#
 .fh h1{margin:0;font-size:clamp(28px,3.2vw,40px);letter-spacing:-.02em;line-height:1.08}
 .fh p{margin:6px 0 0;color:var(--ink2);max-width:62ch}
 .fh .het{margin-left:auto;display:flex;align-items:center;gap:6px}
-.het b{min-width:150px;text-align:center}
 .het button{width:44px;height:44px;border-radius:22px;border:1.5px solid var(--line);background:var(--panel);font-size:20px}.het button:disabled{opacity:.35;cursor:default}
+.fh .het{position:relative}
+.het .dval{width:auto;display:flex;align-items:center;justify-content:center;gap:9px;padding:0 16px;font-size:16px;font-weight:700;border-color:var(--ink)}
+.dval svg{flex:none}
+.dpan{position:absolute;right:0;top:52px;z-index:18;width:min(440px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 44px rgba(34,48,60,.28);padding:14px}
+.dpan .dr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center}
+.dpan .dr>span{font-size:13.5px;font-weight:600;color:var(--ink2);padding-bottom:2px}
+.het .dpan .dr button{width:auto;height:56px;border-radius:12px;border:1.5px solid transparent;background:var(--soft);font-size:16px;font-weight:700;line-height:1.15;padding:0;white-space:nowrap}
+.dpan .dr small{display:block;font-size:13px;font-weight:500;color:var(--ink2)}
+.het .dpan .dr button:hover:not(:disabled){border-color:var(--ink)}
+.het .dpan .dr .most{border-color:var(--ink)}
+.het .dpan .dr .tied{background:#D8F5E8}
+.het .dpan .dr .valt{background:var(--ink);color:#fff}.dpan .dr .valt small{color:#D3DCE2}
+.dpan p{margin:10px 2px 0;font-size:13.5px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:4px 16px}
+.dpan p i{display:inline-block;width:13px;height:13px;border-radius:4px;vertical-align:-1px;margin-right:6px;background:#D8F5E8}.dpan p i.m{background:none;border:1.5px solid var(--ink)}
+.racs .jelolt{background:#FFFFFF12}
 .vissza{align-self:flex-start;height:44px;border:1.5px solid var(--line);border-radius:22px;background:var(--panel);padding:0 18px 0 14px;font-weight:600;margin-bottom:14px}.vissza:hover{border-color:var(--ink3)}
 .ctx{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;background:#FBF1E4;border-radius:14px;padding:12px 16px;margin-bottom:14px}
 .ctx label{display:flex;align-items:center;gap:8px;min-height:32px;cursor:pointer}.ctx input{width:19px;height:19px;accent-color:var(--ink)}
@@ -409,7 +423,8 @@ body.fogl .toast{bottom:auto;top:92px}
 @media(max-width:700px){
   body.fogl .search,body.fogl .topbtn.newb,body.fogl .fbtn{display:none}body.fogl .umenu{margin-left:auto}
   body.fogl main{display:flex;flex-direction:column}.enyem{order:3;margin:16px 0 0}.savv{order:2}
-  .fh{gap:10px;margin-bottom:10px}.fh h1{font-size:26px}.fh p{display:none}
+  .fh{gap:10px;margin-bottom:10px}.fh h1{font-size:26px}.fh>div>p{display:none}.fh .dpan p{display:flex}.racs .jelolt{background:none}
+  .dpan{padding:12px 10px}.dpan .dr{gap:4px}.het .dpan .dr button{font-size:14px}.dpan .dr small{letter-spacing:-.02em}
   .ctx{padding:8px 14px;gap:0 14px;font-size:15px;margin-bottom:10px}.ctx button{padding:0}
   .savv{padding:12px 14px}.savv form{gap:8px}.savv form label{flex:1 1 80px}.savv form label.sz{flex:2 1 150px}.savv form button{flex:1}.savv form .pri{flex:2}
   .toast{width:max-content}
@@ -670,7 +685,7 @@ const napIdx = s => { const [y,m,d]=s.split("-").map(Number); return (new Date(y
 const rovidD = s => HO[+s.slice(5,7)-1]+" "+(+s.slice(8))+".";
 const hetfo = () => { const m=ma(), i=napIdx(m); return plusz(m, i>4 ? 7-i : -i); };
 /* Ha a foglalások nem töltődnek be, nem mutatunk mindent szabadnak. */
-let foglHiba=false, sajatO=new Set(), utolsoO="", masO=false, elotte=null, lepett=false;
+let foglHiba=false, sajatO=new Set(), utolsoO="", masO=false, dpan=false, jelolt="", elotte=null, lepett=false;
 const foglBe = async () => { try { const L=await api.foglalasok(); try { sajatO=new Set(await api.sajatOsztalyok()); } catch(e) { console.warn(e); } foglHiba=false; return L; } catch(e) { console.warn(e); foglHiba=true; return []; } };
 let FOGL=[], het=0, napv=0, val=new Set(), ctx=null, egyis=false, info=null, urlap={oszt:"",card:""}, miniId=null;
 const hetNapjai = h => NAPOK.map((_,i)=>plusz(hetfo(),h*7+i));
@@ -719,25 +734,33 @@ function savHTML() {
   return `<div class="mit">${L.map(x=>mikor(x.d,x.o)+": "+keszNev(x.ks)).join("<br>")}</div>${nevek.length?`<p class="ki">Az előző órában nála van: ${esc([...new Set(nevek)].join(", "))}</p>`:""}
   <form id="fform"><label>Osztály<select id="f_oszt">${osztLista()}</select></label><label class="sz">Gyakorlat, ha már tudod<select id="f_card"><option value="">Még nem tudom</option>${CARDS.filter(c=>c.tipus!=="Kezdd itt"&&c.statusz==="aktiv").map(c=>`<option value="${c.id}"${+urlap.card===c.id?" selected":""}>${esc(c.cim)}</option>`).join("")}</select></label><button type="button" data-fmegse>Mégse</button><button class="pri">Lefoglalom</button></form>`;
 }
+/* Dátumválasztó: az összes foglalható nap egyszerre, a szabad órák számával. */
+function dpanHTML() {
+  const n=kellMost();
+  return `<div class="dpan" id="dpan" role="dialog" aria-label="Dátumválasztó"><div class="dr">${["H","K","Sze","Cs","P"].map(x=>`<span>${x}</span>`).join("")}${Array.from({length:MAX_HET+1},(_,h)=>hetNapjai(h)).flat().map(d=>{ const sz=ORAK.filter(o=>szabadK(d,o).length>=n).length, m=d<ma(), en=FOGL.some(f=>f.d===d&&f.uid===me.id);
+    return `<button data-datum="${d}"${m?" disabled":""} class="${d===ma()?"most ":""}${en&&!m?"tied ":""}${d===jelolt?"valt":""}" aria-label="${NAPOK[napIdx(d)]}, ${rovidD(d)}${m?"":`: ${sz} szabad óra`}${en?", van foglalásod":""}">${rovidD(d)}<small>${m?"elmúlt":sz?sz+" szabad":"tele"}</small></button>`; }).join("")}</div><p><span>A szám a szabad órákat mutatja${n===2?", amikor mindkét készlet megvan":""}.</span><span><i class="m"></i>ma</span><span><i></i>van foglalásod</span></p></div>`;
+}
 function foglalasHTML() {
   if(foglHiba) return `<div class="empty"><h3>Nem sikerült betölteni a foglalásokat</h3><p>Ellenőrizd az internetet, és próbáld újra.</p><button class="sit" data-fnyit>Újra</button></div>`;
   const N=hetNapjai(het), en=[...new Map(FOGL.filter(f=>f.uid===me.id&&f.d>=ma()).sort((a,b)=>a.d.localeCompare(b.d)||a.o-b.o).map(f=>[f.d+f.o,f])).values()];
-  return `<button class="vissza" data-vissza>‹ Vissza a kártyákhoz</button><div class="fh"><div><h1>Podok foglalása</h1><p>Ami világít, az szabad. Koppints rá, és a tiéd arra az órára.</p></div><div class="het"><button data-het="-1" aria-label="Előző hét"${het<1?" disabled":""}>‹</button><b>${rovidD(N[0])} – ${rovidD(N[4])}</b><button data-het="1" aria-label="Következő hét"${het>=MAX_HET?" disabled":""}>›</button></div></div>
+  return `<button class="vissza" data-vissza>‹ Vissza a kártyákhoz</button><div class="fh"><div><h1>Podok foglalása</h1><p>Ami világít, az szabad. Koppints rá, és a tiéd arra az órára.</p></div><div class="het"><button data-het="-1" aria-label="Előző hét"${het<1?" disabled":""}>‹</button><button class="dval" data-dval aria-haspopup="dialog" aria-expanded="${dpan}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="3" width="15" height="13.5" rx="3"/><path d="M1.5 7.5h15M5.5 1v3.5M12.5 1v3.5"/></svg>${rovidD(N[0])} – ${rovidD(N[4])}<span aria-hidden="true">▾</span></button><button data-het="1" aria-label="Következő hét"${het>=MAX_HET?" disabled":""}>›</button>${dpan?dpanHTML():""}</div></div>
   ${ctx?`<div class="ctx"><span><b>${esc(ctx.cim)}</b>: ${ctx.podok} pod, ${kell(ctx)===2?"mindkét készlet kell hozzá":"egy készlet elég"}</span>${kell(ctx)===2?`<label><input type="checkbox" id="f_egy"${egyis?" checked":""}> Megoldom hat poddal</label>`:""}<button data-ctxki>Más gyakorlat</button></div>`:""}
   ${en.length?`<div class="enyem"><span>A foglalásaid:</span>${en.map(f=>`<button data-ugr="${kulcs(f.d,f.o,f.k)}">${mikor(f.d,f.o)}${f.oszt?", "+esc(f.oszt):""}</button>`).join("")}</div>`:""}
   <div class="terem"><div class="jel"><span><i class="pt A"></i> A készlet, 6 pod</span><span><i class="pt B"></i> B készlet, 6 pod</span><span><i class="pt fog"></i> foglalt</span><span><i class="pt en"></i> a tiéd</span></div>
   <div class="napok">${N.map((d,i)=>`<button data-nap="${i}" class="${i===napv?"on":""}">${["H","K","Sze","Cs","P"][i]}<span>${+d.slice(8)}.</span></button>`).join("")}</div>
-  <div class="racs"><div class="sarok"></div>${N.map((d,i)=>`<div class="nap${d===ma()?" ma0":""}"><b>${NAPOK[i]}</b><span>${rovidD(d)}</span></div>`).join("")}${ORAK.map(o=>`<div class="ora">${o}.<span>óra</span></div>`+N.map((d,i)=>`<div class="cel${i===napv?" on":""}">${podHTML(d,o,"A")}${podHTML(d,o,"B")}</div>`).join("")).join("")}</div></div>
+  <div class="racs"><div class="sarok"></div>${N.map((d,i)=>`<div class="nap${d===ma()?" ma0":""}${d===jelolt?" jelolt":""}"><b>${NAPOK[i]}</b><span>${rovidD(d)}</span></div>`).join("")}${ORAK.map(o=>`<div class="ora">${o}.<span>óra</span></div>`+N.map((d,i)=>`<div class="cel${i===napv?" on":""}${d===jelolt?" jelolt":""}">${podHTML(d,o,"A")}${podHTML(d,o,"B")}</div>`).join("")).join("")}</div></div>
   <div class="savv" id="savv" aria-live="polite">${savHTML()}</div>`;
 }
 function ujra() { const p=document.activeElement?.dataset?.pod; render(); if(p) document.querySelector(`[data-pod="${p}"]`)?.focus({preventScroll:true}); }
 function foglalasNyit(c, slot) {
   if($("drawer").classList.contains("on")) closeAll();
   if(state.view!=="foglalas") elotte={q:state.q,f:state.f,y:scrollY};
-  state={q:"",f:{},view:"foglalas"}; $("q").value=""; ctx=c||null; egyis=false; info=null; miniId=null; val.clear(); het=0; napv=Math.max(0,hetNapjai(0).indexOf(ma())); urlap={oszt:"",card:c?c.id:""};
+  state={q:"",f:{},view:"foglalas"}; dpan=false; jelolt=""; $("q").value=""; ctx=c||null; egyis=false; info=null; miniId=null; val.clear(); het=0; napv=Math.max(0,hetNapjai(0).indexOf(ma())); urlap={oszt:"",card:c?c.id:""};
   if(slot) { const [d,o]=slot.split("|"); napv=napIdx(d); ajanl(d,+o); szabadK(d,+o).slice(0,kell(c)).forEach(k=>val.add(kulcs(d,o,k))); }
   render(); if(location.hash!=="#foglalas") { try { history.pushState(null,"","#foglalas"); lepett=true; } catch(e) {} } scrollTo(0,0); frissit();
 }
+document.addEventListener("click",e=>{ if(dpan&&e.target.isConnected&&!e.target.closest(".het")) { dpan=false; $("dpan")?.remove(); document.querySelector(".dval")?.setAttribute("aria-expanded","false"); } });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&dpan) { dpan=false; render(); document.querySelector(".dval")?.focus({preventScroll:true}); } });
 /* Vissza a kártyákhoz: ugyanazokkal a szűrőkkel, ugyanoda. A böngésző és a telefon vissza gombja is ezt teszi. */
 function kilep() { const e=elotte||{q:"",f:{},y:0}; state={q:e.q,f:e.f}; $("q").value=e.q; val.clear(); info=null; ctx=null; elotte=null; lepett=false; render(); scrollTo(0,e.y); }
 addEventListener("popstate",()=>{ if(state.view==="foglalas"&&location.hash!=="#foglalas") kilep(); });
@@ -762,7 +785,9 @@ document.addEventListener("click",async e=>{ const t=e.target.closest("button");
   if("fnyit" in d) foglalasNyit(CARDS.find(c=>c.id===+d.fnyit));
   else if(d.mini) { miniId=miniId===+d.mini?null:+d.mini; render(); }
   else if(d.gyors) foglalasNyit(CARDS.find(c=>c.id===+d.gyc),d.gyors);
-  else if(d.het) { het+=+d.het; info=null; if(het===0) napv=Math.max(0,hetNapjai(0).indexOf(ma())); else napv=0; render(); }
+  else if("dval" in d) { dpan=!dpan; render(); if(dpan) (document.querySelector(".dpan .valt")||document.querySelector(".dpan button:not(:disabled)"))?.focus({preventScroll:true}); else document.querySelector(".dval")?.focus({preventScroll:true}); }
+  else if(d.datum) { jelolt=d.datum; for(let h=0;h<=MAX_HET;h++) if(hetNapjai(h).includes(jelolt)) het=h; napv=napIdx(jelolt); info=null; dpan=false; render(); document.querySelector(".dval")?.focus({preventScroll:true}); }
+  else if(d.het) { het+=+d.het; info=null; dpan=false; jelolt=""; if(het===0) napv=Math.max(0,hetNapjai(0).indexOf(ma())); else napv=0; render(); }
   else if(d.nap) { napv=+d.nap; render(); }
   else if("vissza" in d) { if(lepett&&location.hash==="#foglalas") history.back(); else { setHash(""); kilep(); } }
   else if("ctxki" in d) { ctx=null; egyis=false; val.clear(); urlap.card=""; render(); }
