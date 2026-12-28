@@ -430,6 +430,16 @@ body.fogl .toast{bottom:auto;top:92px}
   .toast{width:max-content}
 }
 @media(max-width:900px){body.fogl .filtbtn{display:none!important}}
+
+/* ---------- Kép vagy videó küldése ---------- */
+.dactions .fvbtn{border-color:var(--r-fo);color:#1F6159}
+.fv{font-family:var(--ui);font-size:16.5px}
+.tipp{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:6px 40px;margin:14px 0 20px}
+.tipp h3{margin:12px 0 4px;font-family:var(--ui)}.tipp ul{margin:0;padding-left:20px}.tipp li{margin-bottom:4px}
+.fv .elso{margin:0;font-weight:600}
+.fv .menj{display:inline-flex;align-items:center;justify-content:center;min-height:50px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:17px;padding:0 28px;text-decoration:none;cursor:pointer}
+.fv .menj:disabled{opacity:.45;cursor:default}
+.fv .kis{margin:12px 0 0;font-size:14.5px;color:var(--ink2);max-width:62ch}
 </style></head><body>
 <header class="top"><div class="top-in">
   <button class="brand" id="home" aria-label="Kezdőlap"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="16" fill="#22303C"/><circle cx="19" cy="19" r="9" fill="none" stroke="#4FC3F7" stroke-width="4"/></svg><div><b>DSZP Blazepod</b><span>videók és gyakorlatok tesiórára</span></div></button>
@@ -439,7 +449,7 @@ body.fogl .toast{bottom:auto;top:92px}
   <button class="topbtn newb" id="newbtn">+ <span class="lbl">Új ötlet</span></button>
   <button class="topbtn sugg" id="suggbtn" hidden>Javaslatok <b id="suggn">0</b></button>
   <div class="umenu"><button class="topbtn" id="ubtn" aria-haspopup="true" aria-expanded="false" aria-label="Fiók"><span class="avatar" id="uav">?</span></button>
-    <ul id="umenu" hidden><li class="who"><b id="uwho"></b><span id="umail"></span></li><li class="edonly" hidden><button data-menu="media">Videók és borítóképek feltöltése</button></li><li><button data-menu="logout">Kilépés</button></li></ul>
+    <ul id="umenu" hidden><li class="who"><b id="uwho"></b><span id="umail"></span></li><li class="edonly" hidden><button data-menu="media">Videók és borítóképek feltöltése</button></li><li><button data-kuld>Kép vagy videó küldése</button></li><li><button data-menu="logout">Kilépés</button></li></ul>
     <input type="file" id="mediafile" accept="video/mp4,image/jpeg" multiple hidden></div>
 </div></header>
 <div class="wrap"><aside class="side" id="side" aria-label="Szűrők"></aside><main id="main"><div class="loading">Kártyák betöltése…</div></main></div>
@@ -612,7 +622,7 @@ function openCard(id) {
   const c=CARDS.find(x=>x.id===id); if(!c) return; openId=id; star=0; mindet=false;
   const S=(h,x)=>x?`<h3>${h}</h3>${x}`:"";
   show(`<div class="dhead"><button class="dclose" data-close aria-label="Bezárás">✕</button><div class="role">${esc(c.tipus)}</div><h2 id="dtitle">${esc(c.cim)}</h2><div class="meta">${[...pills(c),...(c.letszam?[c.letszam]:[]),...c.cel].map(p=>`<span class="pill">${esc(p)}</span>`).join("")}</div>
-    <div class="dactions">${kartyaGombok(c)?`<button class="pri" data-fnyit="${c.id}">Foglalás</button>`:""}<button class="fbbtn" data-fbopen>✎ Kipróbáltam / megjegyzést írok</button>${isEd()&&c.statusz!=="aktiv"?`<button data-status="aktiv">${c.statusz==="javaslat"?"Jóváhagyás":"Visszaállítás"}</button>`:""}${isEd()&&c.statusz!=="archiv"?`<button data-status="archiv">Archiválás</button>`:""}<span class="meta" style="align-items:center">${badges(c)}</span></div></div>
+    <div class="dactions">${kartyaGombok(c)?`<button class="pri" data-fnyit="${c.id}">Foglalás</button>`:""}<button class="fbbtn" data-fbopen>✎ Kipróbáltam / megjegyzést írok</button>${c.tipus==="Kezdd itt"?"":`<button class="fvbtn" data-kuld="${c.id}">Kép vagy videó küldése</button>`}${isEd()&&c.statusz!=="aktiv"?`<button data-status="aktiv">${c.statusz==="javaslat"?"Jóváhagyás":"Visszaállítás"}</button>`:""}${isEd()&&c.statusz!=="archiv"?`<button data-status="archiv">Archiválás</button>`:""}<span class="meta" style="align-items:center">${badges(c)}</span></div></div>
     <div class="dbody">${c.slug?`<video controls playsinline preload="metadata" poster="${esc(kepUrl(c))}"></video>${kihagy(c).length?'<p class="vnote">A videó a létrehozós részt átugorja, mert ez a gyakorlat már az appban van. <button class="vmind" data-mindet>Mutasd azt is</button></p>':""}`:""}${c.allapot?`<p class="vnote">${esc(c.allapot)}</p>`:""}
     <div class="read">${S("Feladat",steps(c.feladat))}${appBlokk(c)}${S("Podok helye",c.podok_helye&&steps(c.podok_helye))}${S("Mit mondj a gyerekeknek",c.mondd&&list(c.mondd))}${S("Indítás és menet",c.inditas&&steps(c.inditas))}${S("Mire figyelj",c.figyelj&&`<div class="note">${lines(c.figyelj).map(l=>`<p>${esc(l)}</p>`).join("")}</div>`)}${S("Ha valami nem megy",c.hibak&&list(c.hibak))}${S("Variációk",c.variaciok&&list(c.variaciok))}
     ${c.tipus==="Kezdd itt"?"":'<h3>Óra után</h3><p>Nézd meg az appban a podok töltöttségét, és ha alacsony, tedd őket töltőre.</p>'}
@@ -801,6 +811,23 @@ document.addEventListener("click",async e=>{ const t=e.target.closest("button");
     if(sz.length<kellMost()) { toast(`Ehhez mindkét készlet kell, de itt csak ${sz[0]==="A"?"az A":"a B"} készlet szabad.`,true); return ujra(); }
     if(!val.size) ajanl(nap,o); const ks=kellMost()===2?sz:[k], van=val.has(d.pod); ks.forEach(x=>van?val.delete(kulcs(nap,o,x)):val.add(kulcs(nap,o,x))); ujra(); }
 });
+
+/* ---------- Kép vagy videó küldése: útmutató, és egy gomb az iskolai űrlapra. Az oldal maga nem tárol felvételt. ---------- */
+function kuldesNyit(c) {
+  openId=null; $("umenu").hidden=true;
+  show(`<div class="dhead"><button class="dclose" data-close aria-label="Bezárás">✕</button><div class="role">Nem kötelező</div><h2 id="dtitle">Fotózz, videózz a podokkal!</h2><p style="margin:0;color:var(--ink2)">Az iskola bemutatkozó anyagaihoz. Egy-két jó felvétel is sokat ér.</p></div>
+  <div class="dbody"><div class="fv">${kuldoGomb(c)}<div class="tipp">
+    <div><h3>Mit?</h3><ul><li>egy pod, ahogy felvillan</li><li>egy kéz, ahogy lecsap rá</li><li>futó lábak a podok között</li><li>te magad, ahogy a podok ellen játszol</li></ul></div>
+    <div><h3>Hogyan?</h3><ul><li>Tartsd állítva a telefont, és menj közel.</li><li>Maradj egy helyben, a mozgás jöjjön a képbe.</li><li>Ha lehet, vegyél le a világításból, úgy jobban látszik a fény.</li><li>Beszélni nem kell hozzá.</li></ul></div>
+    <div><h3>Mennyit?</h3><ul><li>2-3 videó, egyenként 10-15 másodperc</li><li>2-3 fotó</li></ul></div>
+    <div><h3>Kit?</h3><ul><li>Csak olyan gyereket, akinél a közzététel is rendben van. Te tudod, kinél igen.</li><li>A legjobb, ha arc nem látszik, csak kéz, láb és pod.</li><li>Név ne látszódjon és ne hangozzon el.</li><li>A telefon képernyője (BlazePod app) ne legyen a képen.</li></ul></div></div>
+    <p class="elso">Az óra az első. Ha nem fér bele a felvétel, hagyd ki nyugodtan.</p></div></div>`,TIP["Alsós gyakorlat"]);
+}
+document.addEventListener("click",e=>{ const t=e.target.closest("[data-kuld]"); if(t) kuldesNyit(CARDS.find(c=>c.id===+t.dataset.kuld)); });
+
+/* Az iskolai Microsoft Forms-űrlap linkje, csak iskolai fiókkal nyílik meg. */
+const URLAP = "https://forms.cloud.microsoft/e/Q7L1n4fDbF";
+const kuldoGomb = c => `<a class="menj" href="${esc(URLAP)}" target="_blank" rel="noopener">Kiválasztom és elküldöm</a><p class="kis">Az iskolai űrlap nyílik meg új lapon, az iskolai fiókoddal.${c?` A „Melyik gyakorlat?” kérdéshez ezt írd: <b>${esc(c.cim)}</b>.`:""}</p>`;
 
 /* Belépés */
 const LEPES=["st-mail","st-code","st-name"]; let kesz=null, mail="";
