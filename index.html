@@ -697,8 +697,8 @@ function podHTML(d,o,k) {
   return `<button class="${cls}" data-pod="${key}"${m?" disabled":""} aria-pressed="${val.has(key)}" aria-label="${mikor(d,o)}, ${KESZ[k]}: ${f?(en?"a te foglalásod":"foglalt, "+esc(f.n)):"szabad"}"><i>${f?esc(monogram(f.n)):val.has(key)?"✓":k}</i><small>${esc(felirat)}</small></button>`;
 }
 function savHTML() {
-  if(info) { const {d,o,k}=bont(info), f=ki(d,o,k); if(!f) return ""; const en=f.uid===me.id, par=ki(d,o,k==="A"?"B":"A"), mind=en&&par&&par.uid===me.id, c=CARDS.find(x=>x.id===f.card);
-    return `<div class="mit">${mikor(d,o)}, ${KESZ[k]}</div><p class="ki">${en?"A te foglalásod":"Foglalta: "+esc(f.n)}${f.oszt?", "+esc(f.oszt):""}${c?", "+esc(c.cim):""}</p><div class="sor">${en?`<button class="torl" data-torol="${f.id}">${mind?"Csak ezt mondom le":"Lemondom"}</button>${mind?`<button class="torl" data-torol="${f.id},${par.id}">Mindkét készletet lemondom</button>`:""}`:""}<button data-finfo>Bezárom</button></div>`; }
+  if(info) { const {d,o,k}=bont(info), f=ki(d,o,k); if(!f) return ""; const en=f.uid===me.id, par=ki(d,o,k==="A"?"B":"A"), torolhet=en||isEd(), mind=torolhet&&par&&par.uid===f.uid, c=CARDS.find(x=>x.id===f.card);
+    return `<div class="mit">${mikor(d,o)}, ${KESZ[k]}</div><p class="ki">${en?"A te foglalásod":"Foglalta: "+esc(f.n)}${f.oszt?", "+esc(f.oszt):""}${c?", "+esc(c.cim):""}</p><div class="sor">${torolhet?`<button class="torl" data-torol="${f.id}">${mind?"Csak ezt mondom le":en?"Lemondom":"Lemondom helyette"}</button>${mind?`<button class="torl" data-torol="${f.id},${par.id}">Mindkét készletet lemondom</button>`:""}`:""}<button data-finfo>Bezárom</button></div>`; }
   if(!val.size) return "";
   const cs={}; [...val].sort().forEach(s=>{ const {d,o,k}=bont(s); (cs[d+"|"+o]??=[]).push(k); });
   const L=Object.entries(cs).map(([s,ks])=>{ const [d,o]=s.split("|"); return {d,o:+o,ks}; });
