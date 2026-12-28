@@ -321,11 +321,105 @@ video{width:100%;aspect-ratio:16/9;display:block;border-radius:12px;background:#
 .cform textarea{min-height:90px}
 .hero h1{max-width:none}.brand b{display:block;text-align:left}
 @media(max-width:900px){.sec-h{flex-wrap:wrap;gap:4px 14px}.sec-h h2{white-space:nowrap}.brand span{display:none}.topbtn .lbl{display:inline}.dhead h2{margin-right:44px}.hero{padding:22px 20px}}
-.umenu .topbtn{padding:0 6px}</style></head><body>
+.umenu .topbtn{padding:0 6px}
+/* ---------- foglalás ---------- */
+:root{--A:#7FB0FF;--B:#FFD84D;--en:#6FE0AE;--est:#22303C;--est2:#2E3F4D;--est3:#A9B8C3}
+.topbtn.fbtn{background:var(--ink);border-color:var(--ink);color:#fff}
+.wrap.teli{display:block}.wrap.teli .side{display:none}
+.kgomb{display:flex;gap:8px;padding:4px 0 6px;margin-top:auto}.kgomb+footer{margin-top:0}
+.kgomb button{flex:1;height:44px;border-radius:22px;border:1.5px solid var(--ink);background:var(--panel);font-weight:600;font-size:14.5px;white-space:nowrap}
+.kgomb .pri{background:var(--ink);color:#fff}
+
+.pod{--c:var(--A);border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:3px;width:62px;color:#fff}
+.pod.B{--c:var(--B)}
+.pod i,.pt{font-style:normal;border-radius:50%;display:grid;place-items:center}
+.pod i{width:46px;height:46px;font-weight:700;font-size:15px;transition:transform .12s;border:5px solid var(--c);color:var(--c);background:#1A252F;box-shadow:0 0 14px color-mix(in srgb,var(--c) 55%,transparent),inset 0 0 8px color-mix(in srgb,var(--c) 40%,transparent)}
+.pod:hover i{transform:scale(1.08)}
+.pod small{font-size:13px;line-height:16px;height:16px;color:var(--est3);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pod.fog i{border:2px solid #536675;color:#C3CED6;background:var(--est2);box-shadow:none;font-weight:600;font-size:14px}
+.pod.en i{border-color:var(--en);background:var(--en);color:#12352A;box-shadow:none}.pod.en small{color:var(--en)}
+.pod.val i{background:var(--c);color:#17222B;box-shadow:0 0 0 3px var(--est),0 0 0 6px #fff,0 0 22px var(--c)}
+.pod.keves{opacity:.38}.pod.keves i{box-shadow:none}
+.pod.mult{opacity:.4;pointer-events:none}.pod.mult i{box-shadow:none}
+.pod.info i{outline:3px solid #fff;outline-offset:2px}
+.terem :focus-visible,.savv :focus-visible,.mini :focus-visible,.ma :focus-visible{outline-color:#fff}
+
+.fh{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 24px;margin-bottom:16px}
+.fh h1{margin:0;font-size:clamp(28px,3.2vw,40px);letter-spacing:-.02em;line-height:1.08}
+.fh p{margin:6px 0 0;color:var(--ink2);max-width:62ch}
+.fh .het{margin-left:auto;display:flex;align-items:center;gap:6px}
+.het b{min-width:150px;text-align:center}
+.het button{width:44px;height:44px;border-radius:22px;border:1.5px solid var(--line);background:var(--panel);font-size:20px}.het button:disabled{opacity:.35;cursor:default}
+.ctx{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;background:#FBF1E4;border-radius:14px;padding:12px 16px;margin-bottom:14px}
+.ctx label{display:flex;align-items:center;gap:8px;min-height:32px;cursor:pointer}.ctx input{width:19px;height:19px;accent-color:var(--ink)}
+.ctx button{margin-left:auto;border:0;background:none;text-decoration:underline;min-height:32px;color:var(--ink2)}
+.enyem{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.enyem button{border:0;border-radius:999px;background:#D8F5E8;color:#12513B;font-weight:600;font-size:14.5px;padding:8px 14px;min-height:40px}
+.terem{background:var(--est);color:#fff;border-radius:20px;padding:18px 20px 14px}
+.jel{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14.5px;margin-bottom:14px;color:#DDE5EA}
+.jel span{display:flex;align-items:center;gap:8px}
+.pt{width:18px;height:18px;border:3px solid var(--A);box-shadow:0 0 8px color-mix(in srgb,var(--A) 60%,transparent)}
+.pt.B{border-color:var(--B);box-shadow:0 0 8px color-mix(in srgb,var(--B) 60%,transparent)}
+.pt.fog{border:2px solid #536675;background:var(--est2);box-shadow:none}.pt.en{border-color:var(--en);background:var(--en);box-shadow:none}
+.pt.keves{opacity:.35;box-shadow:none}
+.racs{display:grid;grid-template-columns:52px repeat(5,minmax(0,1fr))}
+.racs>*{border-top:1px solid #36495A}
+.racs .nap{border:0;text-align:center;padding:4px 0 10px;font-weight:600}.racs .nap span{display:block;font-weight:400;font-size:13.5px;color:var(--est3)}
+.racs .nap.ma0{color:#fff}.nap.ma0 span{color:#fff}.racs .nap.ma0 b{background:#fff;color:var(--est);border-radius:999px;padding:1px 10px}
+.racs .sarok{border:0}
+.racs .ora{display:flex;align-items:center;font-weight:700;font-size:20px}.ora span{font-size:13px;font-weight:400;color:var(--est3);margin-left:4px}
+.cel{display:flex;justify-content:center;gap:8px;padding:9px 0 5px}
+.napok{display:none}
+
+.savv{position:sticky;bottom:12px;z-index:15;margin-top:14px;background:var(--panel);border-radius:18px;box-shadow:0 10px 40px rgba(34,48,60,.35);padding:14px 18px;border:1px solid var(--line)}
+.savv:empty{display:none}
+.savv :focus-visible{outline-color:var(--focus)}
+.savv .mit{font-size:18px;font-weight:700;letter-spacing:-.01em}.savv .ki{margin:2px 0 0;color:var(--ink2);font-size:14.5px}
+.savv form,.savv .sor{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px}
+.savv label{font-size:13.5px;color:var(--ink2);flex:1 1 130px}.savv label.sz{flex:2 1 200px}
+.savv input,.savv select{display:block;width:100%;height:46px;margin-top:3px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:#fff;font-size:16px;color:var(--ink)}
+.savv button{height:46px;border-radius:23px;border:1.5px solid var(--ink);background:#fff;padding:0 18px;font-weight:600}
+.savv .pri{background:var(--ink);color:#fff;padding:0 26px}.savv .torl{border-color:#A4472B;color:#A4472B}
+
+.ma{display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap;width:100%;border:0;text-align:left;background:var(--est);color:#fff;border-radius:20px;padding:16px 26px;margin-top:14px}
+.ma>div:first-child{flex:1 1 190px}.ma b{font-size:19px}.ma p{margin:2px 0 0;color:var(--est3);font-size:14.5px}
+.ma .sorok{display:flex;gap:clamp(8px,1.8vw,24px)}.ma .o{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px;color:var(--est3)}
+.ma .o .pt{width:20px;height:20px}
+.mini{position:absolute;inset:0;z-index:3;background:var(--est);color:#fff;border-radius:12px;padding:14px 14px 12px;display:flex;flex-direction:column;cursor:default;overflow:auto}
+.mini header{display:flex;align-items:flex-start;gap:8px;font-weight:700;font-size:16px}.mini header small{display:block;font-weight:400;font-size:13px;color:var(--est3)}
+.mini header button{margin-left:auto;flex:none;width:36px;height:36px;border-radius:18px;border:0;background:var(--est2);color:#fff}
+.mini .mr{flex:1;display:grid;grid-template-columns:20px repeat(5,minmax(0,1fr));align-items:center;margin:8px 0;font-size:13px;color:var(--est3);text-align:center}
+.mini .mr button{border:0;background:none;display:flex;justify-content:center;gap:5px;padding:0;height:100%;min-height:28px;align-items:center;border-radius:8px}.mini .mr button:not(:disabled):hover{background:var(--est2)}
+.mini .mr button:disabled{cursor:default}.mini .pt{width:15px;height:15px}.mini .mult{opacity:.35}
+.mini .nagy{border:0;border-radius:22px;background:#fff;color:var(--ink);height:44px;flex:none;font-weight:600}
+@media(max-width:900px){.fh .het{margin-left:0;width:100%;justify-content:space-between}}
+@media(max-width:700px){
+  .terem{margin:0 -16px;border-radius:0;padding:14px 16px}
+  .napok{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:8px}
+  .napok button{border:0;border-radius:12px;background:var(--est2);color:#fff;padding:7px 0;font-weight:600}.napok span{display:block;font-size:13px;font-weight:400;color:var(--est3)}
+  .napok .on{background:#fff;color:var(--est)}.napok .on span{color:var(--ink2)}
+  .racs{grid-template-columns:64px minmax(0,1fr)}.racs .nap,.racs .sarok,.racs .cel:not(.on){display:none}
+  .cel{justify-content:space-around;padding:8px 0}
+  .pod{width:46%;flex-direction:row;gap:9px}.pod small{font-size:14px;text-align:left;height:auto}
+  .savv{bottom:8px}.savv .pri{flex:1}
+  .ma{padding:16px 18px}.ma .sorok{width:100%;justify-content:space-between}
+}
+body.fogl .toast{bottom:auto;top:92px}
+@media(max-width:700px){
+  body.fogl .search,body.fogl .topbtn.newb,body.fogl .fbtn{display:none}body.fogl .umenu{margin-left:auto}
+  body.fogl main{display:flex;flex-direction:column}.enyem{order:3;margin:16px 0 0}.savv{order:2}
+  .fh{gap:10px;margin-bottom:10px}.fh h1{font-size:26px}.fh p{display:none}
+  .ctx{padding:8px 14px;gap:0 14px;font-size:15px;margin-bottom:10px}.ctx button{padding:0}
+  .savv{padding:12px 14px}.savv form{gap:8px}.savv form label{flex:1 1 80px}.savv form label.sz{flex:2 1 150px}.savv form button{flex:1}.savv form .pri{flex:2}
+  .toast{width:max-content}
+}
+@media(max-width:900px){body.fogl .filtbtn{display:none!important}}
+</style></head><body>
 <header class="top"><div class="top-in">
   <button class="brand" id="home" aria-label="Kezdőlap"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="16" fill="#22303C"/><circle cx="19" cy="19" r="9" fill="none" stroke="#4FC3F7" stroke-width="4"/></svg><div><b>DSZP Blazepod</b><span>videók és gyakorlatok tesiórára</span></div></button>
   <div class="search" id="sbox"><svg class="ico" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><label for="q" class="vh">Keresés</label><input id="q" type="search" autocomplete="off" placeholder="Keress bármire: váltófutás, udvar, töltés…"><button class="clr" id="qclr" aria-label="Keresés törlése">✕</button></div>
   <button class="filtbtn" id="filtbtn">Szűrők</button>
+  <button class="topbtn fbtn" data-fnyit>Foglalás</button>
   <button class="topbtn newb" id="newbtn">+ <span class="lbl">Új ötlet</span></button>
   <button class="topbtn sugg" id="suggbtn" hidden>Javaslatok <b id="suggn">0</b></button>
   <div class="umenu"><button class="topbtn" id="ubtn" aria-haspopup="true" aria-expanded="false" aria-label="Fiók"><span class="avatar" id="uav">?</span></button>
@@ -387,6 +481,10 @@ async function makeApi() {
     async delFeedback(id) { chk(await sb.from("bp_feedback").delete().eq("id", id)); },
     async appban() { return Object.fromEntries(chk(await sb.from("bp_appban").select("card_id,created_at,profiles(full_name,email)")).map(x => [x.card_id, { d:x.created_at, n:x.profiles?.full_name || (x.profiles?.email || "").split("@")[0] || "egy kolléga" }])); },
     async setAppban(id, van) { if (!van) return chk(await sb.from("bp_appban").delete().eq("card_id", id)); const { error } = await sb.from("bp_appban").insert({ card_id:id }); if (error && error.code !== "23505") throw error; },
+    async foglalasok() { return chk(await sb.from("bp_foglalas").select("id,datum,ora,keszlet,user_id,osztaly,card_id,profiles(full_name,email)").gte("datum", hetfo() < ma() ? hetfo() : ma()).order("id")).map(f => ({ id:f.id, d:f.datum, o:f.ora, k:f.keszlet, uid:f.user_id, oszt:f.osztaly, card:f.card_id, n:f.profiles?.full_name || (f.profiles?.email || "").split("@")[0] || "Egy kolléga" })); },
+    /* Egy utasításban megy, így vagy minden kijelölt óra megvan, vagy egyik sem. A dupla foglalást az adatbázis egyedi kulcsa zárja ki. */
+    async foglal(L) { const { error } = await sb.from("bp_foglalas").insert(L.map(x => ({ datum:x.d, ora:x.o, keszlet:x.k, osztaly:x.oszt || null, card_id:x.card }))); if (error) throw error.code === "23505" ? new Error("Közben valaki lefoglalta. Válassz másik órát.") : error; },
+    async lemond(ids) { chk(await sb.from("bp_foglalas").delete().in("id", ids)); },
     async addCard(c) { chk(await sb.from("bp_cards").insert(c)); },
     async setStatus(id, statusz) { chk(await sb.from("bp_cards").update({ statusz }).eq("id", id)); },
     async setHossz(slug, hossz) { chk(await sb.from("bp_cards").update({ hossz }).eq("slug", slug)); },
@@ -395,6 +493,8 @@ async function makeApi() {
     async upload(path, file) { chk(await sb.storage.from(TAR).upload(path, file, { upsert: true, contentType: file.type, cacheControl: "3600" })); },
   };
 }
+/* A mai nap a böngésző helyi ideje szerint. */
+const ma = () => dstr(new Date());
 let api, me = null, KEPEK = {};
 const isEd = () => me?.role === "szerkeszto";
 const kepUrl = c => KEPEK[c.slug] || "";
@@ -451,7 +551,7 @@ const pills = c => [...(c.korosztaly.length===3?["Mindenkinek"]:c.korosztaly.map
 function cardHTML(c) { return `<article class="card" style="--rc:${TIP[c.tipus][0]}" data-id="${c.id}" tabindex="0" role="button" aria-label="${esc(c.cim)}">
   ${c.slug?`<div class="thumb">${kepUrl(c)?`<img src="${esc(kepUrl(c))}" alt="" loading="lazy">`:""}<b><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 1l13 8-13 8z" fill="#22303C"/></svg></b><i>${ido(hossz(c))}</i></div>`:'<div class="thumb no">Még nincs videó</div>'}
   <div class="role">${esc(c.tipus)}</div><h4>${esc(c.cim)}</h4><div class="meta">${pills(c).map(p=>`<span class="pill">${esc(p)}</span>`).join("")}</div>
-  <p class="ex">${esc(c.rovid)}</p><footer>${badges(c)}</footer></article>`; }
+  <p class="ex">${esc(c.rovid)}</p>${kartyaGombok(c)}<footer>${badges(c)}</footer>${miniId===c.id?miniHTML(c):""}</article>`; }
 function renderSide() {
   $("side").innerHTML = FACETS.filter(F=>!F.editor||isEd()).map(F=>`<div class="fg"><h3>${F.title}</h3>${F.vals.map(v=>{ const n=CARDS.filter(c=>match(c,F.key)&&valOf(c,F.key).includes(v)).length; return `<label class="opt${n?"":" zero"}"><input type="checkbox" data-k="${F.key}" data-v="${esc(v)}"${state.f[F.key]?.includes(v)?" checked":""}><span>${esc(F.lbl?F.lbl(v):v)}</span><span class="n">${n}</span></label>`; }).join("")}</div>`).join("") + (active()?'<button class="resetall" data-reset>Minden szűrő törlése</button>':"");
 }
@@ -459,7 +559,9 @@ const sec = (h,p,cs) => cs.length?`<section class="sec"><div class="sec-h"><h2>$
 function render() {
   renderSide(); $("sbox").classList.toggle("has",!!state.q);
   const by = t => CARDS.filter(c=>c.tipus===t&&c.statusz!=="archiv"); const nj=CARDS.filter(c=>c.statusz==="javaslat").length; $("suggn").textContent=nj; $("suggbtn").hidden=!isEd()||!nj;
-  if (!active()) $("main").innerHTML = `<section class="hero"><h1>DSZP Blazepod</h1><p>Válaszd ki, kivel és hol tartod az órát, nézd meg a videót, és a kártya alapján állítsd be az appot.</p><div class="sits">${SITS.map((s,i)=>{ const n=CARDS.filter(c=>c.statusz!=="archiv"&&Object.entries(s[1]).every(([k,v])=>v.some(x=>valOf(c,k).includes(x)))).length; return n?`<button class="sit" data-sit="${i}" style="--ac:${s[2]};--abg:${s[3]}">${s[0]} <small>${n}</small></button>`:""; }).join("")}</div></section>`
+  const fog=state.view==="foglalas"&&!active(); document.querySelector(".wrap").classList.toggle("teli",fog); document.body.classList.toggle("fogl",fog);
+  if (fog) $("main").innerHTML = foglalasHTML();
+  else if (!active()) $("main").innerHTML = `<section class="hero"><h1>DSZP Blazepod</h1><p>Válaszd ki, kivel és hol tartod az órát, nézd meg a videót, és a kártya alapján állítsd be az appot.</p><div class="sits">${SITS.map((s,i)=>{ const n=CARDS.filter(c=>c.statusz!=="archiv"&&Object.entries(s[1]).every(([k,v])=>v.some(x=>valOf(c,k).includes(x)))).length; return n?`<button class="sit" data-sit="${i}" style="--ac:${s[2]};--abg:${s[3]}">${s[0]} <small>${n}</small></button>`:""; }).join("")}</div></section>` + maSav()
     + sec("Kezdd itt","Három rövid videó, összesen négy perc.",by("Kezdd itt")) + sec("Alsósoknak","Elöl a részletes, helyszínre szabott gyakorlatok.",by("Alsós gyakorlat")) + sec("Felsősöknek és gimiseknek","Rövid ötletek célok szerint.",by("Felsős és gimis gyakorlat"));
   else {
     const r = CARDS.filter(c=>match(c)); const chips = (state.q.trim()?`<button class="achip" data-unq>„${esc(state.q.trim())}” <span>✕</span></button>`:"")+FACETS.flatMap(F=>(state.f[F.key]||[]).map(v=>`<button class="achip" data-unk="${F.key}" data-unv="${esc(v)}">${esc(F.lbl?F.lbl(v):v)} <span>✕</span></button>`)).join("");
@@ -493,7 +595,7 @@ function openCard(id) {
   const c=CARDS.find(x=>x.id===id); if(!c) return; openId=id; star=0; mindet=false;
   const S=(h,x)=>x?`<h3>${h}</h3>${x}`:"";
   show(`<div class="dhead"><button class="dclose" data-close aria-label="Bezárás">✕</button><div class="role">${esc(c.tipus)}</div><h2 id="dtitle">${esc(c.cim)}</h2><div class="meta">${[...pills(c),...(c.letszam?[c.letszam]:[]),...c.cel].map(p=>`<span class="pill">${esc(p)}</span>`).join("")}</div>
-    <div class="dactions"><button class="fbbtn" data-fbopen>✎ Kipróbáltam / megjegyzést írok</button>${isEd()&&c.statusz!=="aktiv"?`<button data-status="aktiv">${c.statusz==="javaslat"?"Jóváhagyás":"Visszaállítás"}</button>`:""}${isEd()&&c.statusz!=="archiv"?`<button data-status="archiv">Archiválás</button>`:""}<span class="meta" style="align-items:center">${badges(c)}</span></div></div>
+    <div class="dactions">${kartyaGombok(c)?`<button class="pri" data-fnyit="${c.id}">Foglalás</button>`:""}<button class="fbbtn" data-fbopen>✎ Kipróbáltam / megjegyzést írok</button>${isEd()&&c.statusz!=="aktiv"?`<button data-status="aktiv">${c.statusz==="javaslat"?"Jóváhagyás":"Visszaállítás"}</button>`:""}${isEd()&&c.statusz!=="archiv"?`<button data-status="archiv">Archiválás</button>`:""}<span class="meta" style="align-items:center">${badges(c)}</span></div></div>
     <div class="dbody">${c.slug?`<video controls playsinline preload="metadata" poster="${esc(kepUrl(c))}"></video>${kihagy(c).length?'<p class="vnote">A videó a létrehozós részt átugorja, mert ez a gyakorlat már az appban van. <button class="vmind" data-mindet>Mutasd azt is</button></p>':""}`:""}${c.allapot?`<p class="vnote">${esc(c.allapot)}</p>`:""}
     <div class="read">${S("Feladat",steps(c.feladat))}${appBlokk(c)}${S("Podok helye",c.podok_helye&&steps(c.podok_helye))}${S("Mit mondj a gyerekeknek",c.mondd&&list(c.mondd))}${S("Indítás és menet",c.inditas&&steps(c.inditas))}${S("Mire figyelj",c.figyelj&&`<div class="note">${lines(c.figyelj).map(l=>`<p>${esc(l)}</p>`).join("")}</div>`)}${S("Ha valami nem megy",c.hibak&&list(c.hibak))}${S("Variációk",c.variaciok&&list(c.variaciok))}
     ${c.tipus==="Kezdd itt"?"":'<h3>Óra után</h3><p>Nézd meg az appban a podok töltöttségét, és ha alacsony, tedd őket töltőre.</p>'}
@@ -510,7 +612,7 @@ function openForm() {
   <div class="dbody"><form class="cform" id="cform"><label class="f">Cím<input type="text" id="n_cim" maxlength="80" required></label><label class="f">Kiknek<select id="n_tip">${opt([["Alsós gyakorlat","Alsósoknak"],["Felsős és gimis gyakorlat","Felsősöknek és gimiseknek"]])}</select></label><label class="f">Helyszín<select id="n_hely">${opt(HELY.map(h=>[h,h]))}</select></label><label class="f">Mire jó<select id="n_cel">${opt(CEL.map(h=>[h,h]))}</select></label><label class="f">Mi a feladat?<textarea id="n_fel" required maxlength="3000"></textarea></label><label class="f">Podok helye<textarea id="n_pod" maxlength="2000"></textarea></label><label class="f">App-beállítás, soronként egy<textarea id="n_app" maxlength="1000" placeholder="Stations: 3"></textarea></label><div class="dactions"><button class="pri" type="submit">Beküldöm</button><button type="button" data-close>Mégse</button></div></form></div>`, TIP["Alsós gyakorlat"]);
 }
 function closeAll() { const d=$("drawer"); d.querySelector("video")?.pause(); d.classList.remove("on"); $("scrim").classList.remove("on"); document.body.style.overflow=""; if(openId) setHash(""); openId=null; lastFocus?.focus?.(); }
-async function reload() { [CARDS,FB,APPBAN] = await Promise.all([api.cards(),api.feedback(),api.appban()]); const uj=CARDS.filter(c=>c.slug&&!KEPEK[c.slug]).map(c=>c.slug); try { Object.assign(KEPEK, await api.kepek(uj)); } catch(e) { console.warn(e); } }
+async function reload() { [CARDS,FB,APPBAN,FOGL] = await Promise.all([api.cards(),api.feedback(),api.appban(),foglBe()]); const uj=CARDS.filter(c=>c.slug&&!KEPEK[c.slug]).map(c=>c.slug); try { Object.assign(KEPEK, await api.kepek(uj)); } catch(e) { console.warn(e); } }
 const tryDo = async f => { try { await f(); return true; } catch(e) { toast("Nem sikerült: "+errMsg(e),true); return false; } };
 
 $("q").addEventListener("input",e=>{ state.q=e.target.value; render(); });
@@ -524,7 +626,7 @@ document.addEventListener("submit",async e=>{ e.preventDefault();
     const ok=await tryDo(async()=>{ await api.addCard({cim,tipus:tip,korosztaly:tip==="Alsós gyakorlat"?["Alsó"]:["Felső","Gimi"],helyszin:[$("n_hely").value],cel:[$("n_cel").value],rovid:lines(fel)[0],feladat:fel,podok_helye:$("n_pod").value.trim(),app:lines($("n_app").value),statusz:"javaslat"}); await reload(); }); if(!ok) return; closeAll(); render(); toast("Köszönjük! Egy szerkesztő jóváhagyása után mindenki látja."); }
 });
 document.addEventListener("click",async e=>{ const t=e.target.closest("button,[data-id]"); if(!t) return; const d=t.dataset;
-  if(t.id==="home") { state={q:"",f:{}}; $("q").value=""; render(); scrollTo(0,0); }
+  if(t.id==="home") { state={q:"",f:{}}; $("q").value=""; render(); setHash(""); scrollTo(0,0); }
   else if(t.id==="qclr"||"unq" in d) { state.q=""; $("q").value=""; render(); }
   else if(t.id==="filtbtn") $("side").classList.toggle("open");
   else if(t.id==="newbtn") openForm();
@@ -543,9 +645,9 @@ document.addEventListener("click",async e=>{ const t=e.target.closest("button,[d
   else if(t.id==="ubtn") { $("umenu").hidden=!$("umenu").hidden; t.setAttribute("aria-expanded",String(!$("umenu").hidden)); }
   else if(d.menu==="logout") { await api.signOut(); location.reload(); }
   else if(d.menu==="media") { $("umenu").hidden=true; $("mediafile").click(); }
-  else if(d.id) openCard(+d.id);
+  else if(d.id&&!e.target.closest(".mini")) openCard(+d.id);
 });
-const fromHash = () => { const c=CARDS.find(c=>c.slug&&c.slug===location.hash.slice(1)); if(c) openCard(c.id); };
+const fromHash = () => { if(location.hash==="#foglalas") { if(state.view!=="foglalas") foglalasNyit(); return; } const c=CARDS.find(c=>c.slug&&c.slug===location.hash.slice(1)); if(c) openCard(c.id); };
 addEventListener("hashchange",fromHash);
 document.addEventListener("click",e=>{ if(!e.target.closest(".umenu")) $("umenu").hidden=true; });
 const videoHossz = f => new Promise(r=>{ const v=document.createElement("video"), u=URL.createObjectURL(f), k=x=>{ clearTimeout(t); URL.revokeObjectURL(u); r(x); }, t=setTimeout(()=>k(0),8000); v.preload="metadata"; v.onloadedmetadata=()=>k(Math.round(v.duration)||0); v.onerror=()=>k(0); v.src=u; });
@@ -553,6 +655,109 @@ const videoHossz = f => new Promise(r=>{ const v=document.createElement("video")
 $("mediafile").addEventListener("change",async e=>{ const fs=[...e.target.files]; e.target.value=""; const jo=new Set(CARDS.map(c=>c.slug).filter(Boolean)); let n=0; const kimaradt=[];
   for(const f of fs) { const m=f.name.match(/^([a-z0-9-]+)\.(mp4|jpg)$/); if(!m||!jo.has(m[1])) { kimaradt.push(f.name); continue; } toast(`Feltöltés: ${n+1} / ${fs.length}, ${f.name}`); try { await api.upload((m[2]==="mp4"?"video/":"kep/")+f.name,f); n++; if(m[2]==="jpg") delete KEPEK[m[1]]; else { const h=await videoHossz(f); if(h) await api.setHossz(m[1],h); } } catch(err) { kimaradt.push(f.name+" ("+errMsg(err)+")"); } }
   await tryDo(reload); render(); toast(`${n} fájl feltöltve.`+(kimaradt.length?" Kimaradt: "+kimaradt.join(", "):""),!!kimaradt.length); });
+
+/* ---------- Foglalás ---------- */
+const KESZ = { A:"A készlet", B:"B készlet" };
+const keszNev = ks => ks.length===2 ? "A + B készlet" : KESZ[ks[0]];
+const NAPOK = ["Hétfő","Kedd","Szerda","Csütörtök","Péntek"], HO = ["jan.","febr.","márc.","ápr.","máj.","jún.","júl.","aug.","szept.","okt.","nov.","dec."];
+const ORAK = [1,2,3,4,5,6,7,8], MAX_HET = 4;
+const dstr = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const plusz = (s,n) => { const [y,m,d]=s.split("-").map(Number); return dstr(new Date(y,m-1,d+n)); };
+const napIdx = s => { const [y,m,d]=s.split("-").map(Number); return (new Date(y,m-1,d).getDay()+6)%7; };
+const rovidD = s => HO[+s.slice(5,7)-1]+" "+(+s.slice(8))+".";
+const hetfo = () => { const m=ma(), i=napIdx(m); return plusz(m, i>4 ? 7-i : -i); };
+/* Ha a foglalások nem töltődnek be, nem mutatunk mindent szabadnak. */
+let foglHiba=false;
+const foglBe = async () => { try { const L=await api.foglalasok(); foglHiba=false; return L; } catch(e) { console.warn(e); foglHiba=true; return []; } };
+let FOGL=[], het=0, napv=0, val=new Set(), ctx=null, egyis=false, info=null, urlap={oszt:"",card:""}, miniId=null;
+const hetNapjai = h => NAPOK.map((_,i)=>plusz(hetfo(),h*7+i));
+const kulcs = (d,o,k) => d+"|"+o+"|"+k;
+const bont = s => { const [d,o,k]=s.split("|"); return {d,o:+o,k}; };
+const ki = (d,o,k) => FOGL.find(f=>f.d===d&&f.o===o&&f.k===k);
+const szabadK = (d,o) => ["A","B"].filter(k=>!ki(d,o,k));
+const kell = c => c && c.podok>6 ? 2 : 1;
+const kellMost = () => egyis ? 1 : kell(ctx);
+const monogram = n => n.split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();
+const mikor = (d,o) => (d===ma()?"Ma":NAPOK[napIdx(d)]+", "+rovidD(d))+" "+o+". óra";
+
+const pottyok = (d,o,n=1) => ["A","B"].map(k=>{ const f=ki(d,o,k); return `<span class="pt ${k}${f?(f.uid===me.id?" en":" fog"):szabadK(d,o).length<n?" keves":""}"></span>`; }).join("");
+const maSav = () => { const d=ma(); if(foglHiba||napIdx(d)>4) return ""; const n=ORAK.filter(o=>szabadK(d,o).length===2).length; return `<button class="ma" data-fnyit><div><b>Ma szabadok a podok?</b><p>Ami világít, az szabad. ${n?`${n} órában mindkét készlet az.`:"Mindkét készlet egyszerre ma már nem."}</p></div><div class="sorok">${ORAK.map(o=>`<span class="o">${pottyok(d,o)}${o}.</span>`).join("")}</div></button>`; };
+const kartyaGombok = c => c.tipus==="Kezdd itt"||c.statusz!=="aktiv" ? "" : `<div class="kgomb"><button class="pri" data-fnyit="${c.id}">Foglalás</button><button data-mini="${c.id}">Mikor szabad?</button></div>`;
+function miniHTML(c) {
+  if(foglHiba) return "";
+  const n=kell(c), N=hetNapjai(0);
+  return `<div class="mini"><header><div>${esc(c.cim)}<small>${n===2?"Mindkét készlet kell hozzá":"Egy készlet elég hozzá"} · ez a hét</small></div><button data-mini="${c.id}" aria-label="Bezárás">✕</button></header>
+  <div class="mr"><span></span>${["H","K","Sze","Cs","P"].map(x=>`<span>${x}</span>`).join("")}${ORAK.map(o=>`<span>${o}.</span>`+N.map(d=>{ const jo=d>=ma()&&szabadK(d,o).length>=n; return `<button ${jo?`data-gyors="${d}|${o}" data-gyc="${c.id}"`:"disabled"} class="${d<ma()?"mult":""}" aria-label="${mikor(d,o)}: ${jo?"szabad":"nem foglalható"}">${pottyok(d,o,n)}</button>`; }).join("")).join("")}</div>
+  <button class="nagy" data-fnyit="${c.id}">Nagy naptár</button></div>`;
+}
+function podHTML(d,o,k) {
+  const f=ki(d,o,k), key=kulcs(d,o,k), en=f&&f.uid===me.id, m=d<ma();
+  const cls=["pod",k,f?(en?"en":"fog"):val.has(key)?"val":szabadK(d,o).length<kellMost()?"keves":"",m?"mult":"",info===key?"info":""].join(" ");
+  const felirat=f?(f.oszt||f.n.split(" ")[0]):"";
+  return `<button class="${cls}" data-pod="${key}"${m?" disabled":""} aria-pressed="${val.has(key)}" aria-label="${mikor(d,o)}, ${KESZ[k]}: ${f?(en?"a te foglalásod":"foglalt, "+esc(f.n)):"szabad"}"><i>${f?esc(monogram(f.n)):val.has(key)?"✓":k}</i><small>${esc(felirat)}</small></button>`;
+}
+function savHTML() {
+  if(info) { const {d,o,k}=bont(info), f=ki(d,o,k); if(!f) return ""; const en=f.uid===me.id, par=ki(d,o,k==="A"?"B":"A"), mind=en&&par&&par.uid===me.id, c=CARDS.find(x=>x.id===f.card);
+    return `<div class="mit">${mikor(d,o)}, ${KESZ[k]}</div><p class="ki">${en?"A te foglalásod":"Foglalta: "+esc(f.n)}${f.oszt?", "+esc(f.oszt):""}${c?", "+esc(c.cim):""}</p><div class="sor">${en?`<button class="torl" data-torol="${f.id}">${mind?"Csak ezt mondom le":"Lemondom"}</button>${mind?`<button class="torl" data-torol="${f.id},${par.id}">Mindkét készletet lemondom</button>`:""}`:""}<button data-finfo>Bezárom</button></div>`; }
+  if(!val.size) return "";
+  const cs={}; [...val].sort().forEach(s=>{ const {d,o,k}=bont(s); (cs[d+"|"+o]??=[]).push(k); });
+  const L=Object.entries(cs).map(([s,ks])=>{ const [d,o]=s.split("|"); return {d,o:+o,ks}; });
+  const atad=L.flatMap(x=>x.ks.map(k=>({k,f:ki(x.d,x.o-1,k)}))).filter(x=>x.f&&x.f.uid!==me.id), nevek=[...new Set(atad.map(x=>x.f.n))].map(n=>n+" ("+atad.filter(x=>x.f.n===n).map(x=>x.k).join(" + ")+" készlet)");
+  return `<div class="mit">${L.map(x=>mikor(x.d,x.o)+": "+keszNev(x.ks)).join("<br>")}</div>${nevek.length?`<p class="ki">Az előző órában nála van: ${esc([...new Set(nevek)].join(", "))}</p>`:""}
+  <form id="fform"><label>Osztály<input id="f_oszt" maxlength="12" placeholder="pl. 3.b" autocomplete="off" value="${esc(urlap.oszt)}"></label><label class="sz">Gyakorlat, ha már tudod<select id="f_card"><option value="">Még nem tudom</option>${CARDS.filter(c=>c.tipus!=="Kezdd itt"&&c.statusz==="aktiv").map(c=>`<option value="${c.id}"${+urlap.card===c.id?" selected":""}>${esc(c.cim)}</option>`).join("")}</select></label><button type="button" data-fmegse>Mégse</button><button class="pri">Lefoglalom</button></form>`;
+}
+function foglalasHTML() {
+  if(foglHiba) return `<div class="empty"><h3>Nem sikerült betölteni a foglalásokat</h3><p>Ellenőrizd az internetet, és próbáld újra.</p><button class="sit" data-fnyit>Újra</button></div>`;
+  const N=hetNapjai(het), en=[...new Map(FOGL.filter(f=>f.uid===me.id&&f.d>=ma()).sort((a,b)=>a.d.localeCompare(b.d)||a.o-b.o).map(f=>[f.d+f.o,f])).values()];
+  return `<div class="fh"><div><h1>Podok foglalása</h1><p>Ami világít, az szabad. Koppints rá, és a tiéd arra az órára.</p></div><div class="het"><button data-het="-1" aria-label="Előző hét"${het<1?" disabled":""}>‹</button><b>${rovidD(N[0])} – ${rovidD(N[4])}</b><button data-het="1" aria-label="Következő hét"${het>=MAX_HET?" disabled":""}>›</button></div></div>
+  ${ctx?`<div class="ctx"><span><b>${esc(ctx.cim)}</b>: ${ctx.podok} pod, ${kell(ctx)===2?"mindkét készlet kell hozzá":"egy készlet elég"}</span>${kell(ctx)===2?`<label><input type="checkbox" id="f_egy"${egyis?" checked":""}> Megoldom hat poddal</label>`:""}<button data-ctxki>Más gyakorlat</button></div>`:""}
+  ${en.length?`<div class="enyem"><span>A foglalásaid:</span>${en.map(f=>`<button data-ugr="${kulcs(f.d,f.o,f.k)}">${mikor(f.d,f.o)}${f.oszt?", "+esc(f.oszt):""}</button>`).join("")}</div>`:""}
+  <div class="terem"><div class="jel"><span><i class="pt A"></i> A készlet, 6 pod</span><span><i class="pt B"></i> B készlet, 6 pod</span><span><i class="pt fog"></i> foglalt</span><span><i class="pt en"></i> a tiéd</span></div>
+  <div class="napok">${N.map((d,i)=>`<button data-nap="${i}" class="${i===napv?"on":""}">${["H","K","Sze","Cs","P"][i]}<span>${+d.slice(8)}.</span></button>`).join("")}</div>
+  <div class="racs"><div class="sarok"></div>${N.map((d,i)=>`<div class="nap${d===ma()?" ma0":""}"><b>${NAPOK[i]}</b><span>${rovidD(d)}</span></div>`).join("")}${ORAK.map(o=>`<div class="ora">${o}.<span>óra</span></div>`+N.map((d,i)=>`<div class="cel${i===napv?" on":""}">${podHTML(d,o,"A")}${podHTML(d,o,"B")}</div>`).join("")).join("")}</div></div>
+  <div class="savv" id="savv" aria-live="polite">${savHTML()}</div>`;
+}
+function ujra() { const p=document.activeElement?.dataset?.pod; render(); if(p) document.querySelector(`[data-pod="${p}"]`)?.focus({preventScroll:true}); }
+function foglalasNyit(c, slot) {
+  if($("drawer").classList.contains("on")) closeAll();
+  state={q:"",f:{},view:"foglalas"}; $("q").value=""; ctx=c||null; egyis=false; info=null; miniId=null; val.clear(); het=0; napv=Math.max(0,hetNapjai(0).indexOf(ma())); urlap={oszt:"",card:c?c.id:""};
+  if(slot) { const [d,o]=slot.split("|"); napv=napIdx(d); szabadK(d,+o).slice(0,kell(c)).forEach(k=>val.add(kulcs(d,o,k))); }
+  render(); setHash("foglalas"); scrollTo(0,0); frissit();
+}
+/* Friss foglalások: a naptár megnyitásakor, a lapra visszatérve, és nyitott naptárnál percenként. Gépelés közben nem rajzolunk újra. */
+async function frissit() {
+  let L; try { L=await api.foglalasok(); } catch(e) { return console.warn(e); }
+  if(!foglHiba&&JSON.stringify(L)===JSON.stringify(FOGL)) return;
+  foglHiba=false;
+  FOGL=L; const n=val.size; [...val].forEach(s=>{ const {d,o,k}=bont(s); if(ki(d,o,k)) val.delete(s); });
+  if(val.size<n) toast("Közben valaki lefoglalta, amit kijelöltél.",true);
+  if(!me||$("drawer").classList.contains("on")||(val.size===n&&document.activeElement?.closest?.(".savv,.search"))) return;
+  ujra();
+}
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&me) frissit(); });
+setInterval(()=>{ if(!document.hidden&&state.view==="foglalas") frissit(); },60000);
+document.addEventListener("input",e=>{ if(e.target.id==="f_oszt") urlap.oszt=e.target.value; if(e.target.id==="f_card") urlap.card=e.target.value; });
+document.addEventListener("change",e=>{ if(e.target.id==="f_egy") { egyis=e.target.checked; val.clear(); render(); } });
+document.addEventListener("submit",async e=>{ if(e.target.id!=="fform") return; e.preventDefault(); if(!val.size) return;
+  const L=[...val].map(bont).map(x=>({...x,oszt:urlap.oszt.trim(),card:+urlap.card||null})); val.clear(); $("savv").innerHTML="";
+  const ok=await tryDo(()=>api.foglal(L)); if(ok) urlap.oszt=""; await tryDo(async()=>{ FOGL=await api.foglalasok(); }); render(); if(ok) toast("Megvan, a tiéd! "+mikor(L[0].d,L[0].o)+(L.some(x=>x.d!==L[0].d||x.o!==L[0].o)?" és a többi":"")); });
+document.addEventListener("click",async e=>{ const t=e.target.closest("button"); if(!t) return; const d=t.dataset;
+  if("fnyit" in d) foglalasNyit(CARDS.find(c=>c.id===+d.fnyit));
+  else if(d.mini) { miniId=miniId===+d.mini?null:+d.mini; render(); }
+  else if(d.gyors) foglalasNyit(CARDS.find(c=>c.id===+d.gyc),d.gyors);
+  else if(d.het) { het+=+d.het; info=null; if(het===0) napv=Math.max(0,hetNapjai(0).indexOf(ma())); else napv=0; render(); }
+  else if(d.nap) { napv=+d.nap; render(); }
+  else if("ctxki" in d) { ctx=null; egyis=false; val.clear(); urlap.card=""; render(); }
+  else if("fmegse" in d) { val.clear(); render(); }
+  else if("finfo" in d) { info=null; render(); }
+  else if(d.ugr) { const x=bont(d.ugr); for(let h=0;h<=MAX_HET;h++) if(hetNapjai(h).includes(x.d)) het=h; napv=napIdx(x.d); val.clear(); info=d.ugr; render(); }
+  else if(d.torol) { const ok=await tryDo(()=>api.lemond(d.torol.split(",").map(Number))); await tryDo(async()=>{ FOGL=await api.foglalasok(); }); info=null; render(); if(ok) toast("Lemondva, újra szabad."); }
+  else if(d.pod) { const {d:nap,o,k}=bont(d.pod);
+    if(ki(nap,o,k)) { val.clear(); info=info===d.pod?null:d.pod; return ujra(); }
+    info=null; const sz=szabadK(nap,o);
+    if(sz.length<kellMost()) { toast(`Ehhez mindkét készlet kell, de itt csak ${sz[0]==="A"?"az A":"a B"} készlet szabad.`,true); return ujra(); }
+    const ks=kellMost()===2?sz:[k], van=val.has(d.pod); ks.forEach(x=>van?val.delete(kulcs(nap,o,x)):val.add(kulcs(nap,o,x))); ujra(); }
+});
 
 /* Belépés */
 const LEPES=["st-mail","st-code","st-name"]; let kesz=null, mail="";
