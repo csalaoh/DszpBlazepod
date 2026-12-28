@@ -564,6 +564,7 @@ const LETREHOZAS = {
   fenyvalto:[{d:303.3,r:[27.6,83.3]},{d:288.5,r:[26.8,79.9]}],
   fenyvonat:[{d:267.9,r:[29.2,79.9]},{d:281.6,r:[30.3,82.3]}],
   dzsungeltura:[{d:291.6,r:[35.5,88]},{d:278.1,r:[34.1,85.3]}],
+  "tantermi-fenyseta":[{d:242,r:[26.4,76.6]}],
 };
 const kihagy = (c,d=c.hossz) => !APPBAN[c.id] ? [] : (LETREHOZAS[c.slug]||[]).filter(x=>Math.abs(x.d-d)<1).map(x=>x.r).slice(0,1);
 const hossz = c => Math.round(c.hossz - kihagy(c).reduce((a,[k,v])=>a+v-k,0));
