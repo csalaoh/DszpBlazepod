@@ -30,7 +30,7 @@ function jatek(S,D,G,o={}){const T=G.T;S.bg=HATTER[T.id];seed(5);const X=x=>ex(T
  for(const p of G.props)S.props.push({type:p.type,x:X(p.x),y:Y(p.y),s:p.type==='cone'?1:.8,w:150});
  const akad=G.props.filter(p=>p.type!=='cone').map(p=>[X(p.x),Y(p.y)]);
  const fig1=(x,y,k)=>{const f=mk(x,y,Object.assign({kid:1,lab:G.utes==='lab'},k));S.figs.push(f);
-  if(mozog(k.mit)){if(fo.ball)f.ball=t=>at(f.k,t)[2]>1.5?1:0;f.lift=t=>{const q=at(f.k,t);if(q[2]<=1.5)return 0;if(akad.some(a=>Math.abs(a[0]-q[0])<4&&Math.abs(a[1]-q[1])<6))return 58;return fo.hop?Math.abs(Math.sin(t*6+f.n))*fo.hop:0}}return f};
+  if(mozog(k.mit)){f.fm=()=>fo;if(fo.ball)f.ball=t=>at(f.k,t)[2]>1.5?1:0;f.lift=t=>{const q=at(f.k,t);if(q[2]<=1.5)return 0;if(akad.some(a=>Math.abs(a[0]-q[0])<4&&Math.abs(a[1]-q[1])<6))return 58;return fo.hop?Math.abs(Math.sin(t*6+f.n))*fo.hop:0}}return f};
  const forma=(f,a,b)=>{if(fo.p)f.pose.push([a,b,fo.p])};
  if(G.ut?.U.length){G.akadE=akad;utSim(S,D,G,pods,t0,(x,y,k)=>{const f=mk(x,y,Object.assign({kid:1,lab:G.utes==='lab'},k));S.figs.push(f);return f})}
  for(const g of G.g){const i=g.cs,pp=pods.filter(p=>p.cs===i),n=g.n;if(!pp.length||!n)continue;const cx=pp.reduce((a,p)=>a+p.x,0)/pp.length,cy=pp.reduce((a,p)=>a+p.y,0)/pp.length,col=pp[0].szin,ing=tobb?COL[col]:null,kd=j=>({n:i*3+j,mit:g.mit,c:ing||TS[j%3]});let prev=-1;const kov=()=>{let k;do{k=Math.floor(rnd()*pp.length)}while(k===prev&&pp.length>1);prev=k;return pp[k]};
