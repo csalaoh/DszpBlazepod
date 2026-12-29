@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8"><title>Gyakorlattervező · DSZP Blazepod</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#F5F7F6;--panel:#fff;--ink:#22303C;--ink2:#55636E;--line:#D8DEDC;--soft:#E9EEEC;--zold:#2E7D74;--zoldbg:#E6F2F0;--ui:"Bricolage Grotesque",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 var(--ui);overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--zold);outline-offset:2px;border-radius:6px}
+.top{background:var(--paper);border-bottom:1px solid var(--line)}
+.top div{max-width:1400px;margin:auto;padding:12px 24px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:19px}
+main{max-width:1400px;margin:auto;padding:20px 24px 56px}
+h1{font-size:clamp(28px,3.2vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 18px}
+h2{font-size:17px;margin:0 0 8px}
+.val{display:grid;gap:20px;margin-bottom:26px}
+.mod{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:760px;margin-bottom:22px}.mod button{border:1.5px solid var(--line);background:var(--panel);border-radius:14px;padding:12px 16px;text-align:left}.mod b{display:block;font-size:18px}.mod small{font-size:14px;color:var(--ink2)}.mod button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.mod button[aria-pressed=true] small{color:#D3DCE2}
+.szur{display:flex;flex-wrap:wrap;gap:14px 34px;margin-bottom:14px}.sor.kicsi button{min-height:40px;padding:0 13px;font-size:15px}
+.vissz{margin-top:8px}.vissz>span{align-self:center;font-weight:600;font-size:14.5px;margin-right:4px}.vissz[hidden]{display:none!important}.vissz select{width:auto!important;margin:0!important;min-height:40px;border:1.5px solid var(--line);border-radius:20px;padding:0 12px;font:inherit;font-weight:600;font-size:14.5px;background:var(--panel)}.vissz select.on{background:var(--ink);border-color:var(--ink);color:#fff}#utesl select{display:block;margin-top:5px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;background:#fff}
+body:not(.szabad) .cs-szabad,.szabad .cs-sema{display:none!important}
+.eszk{display:flex;flex-wrap:wrap;gap:6px}.eszk button,.kis{display:flex;align-items:center;gap:7px;min-height:40px;border:1.5px solid var(--line);background:var(--panel);border-radius:20px;padding:0 13px;font-weight:600;font-size:14.5px}.eszk i{width:16px;height:16px;border-radius:50%;border:4px solid;background:#16212B}.eszk [aria-pressed=true],.kis[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.eszk .tor{color:#8E261C}.eszk .tor[aria-pressed=true]{background:#B3372B;border-color:#B3372B;color:#fff}
+#tip{margin:8px 0;font-size:15px;color:var(--ink2);min-height:44px}#terkep.rak{cursor:crosshair}
+.csop{display:grid;gap:10px;margin-top:14px}.csop .cs{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}.csop b::before{content:"";display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c);margin-right:8px}.csop label{flex:1 1 100%;font-weight:600;font-size:15px}.csop small{color:var(--ink2);font-size:14px}
+select{display:block;width:100%;height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 8px;background:#fff;font:inherit;font-size:16px;color:var(--ink);margin-top:4px}dd select{height:38px;margin:-3px 0;font-weight:600}
+.ket2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}#atvisz{margin-top:12px;min-height:44px}
+body:not(.kesz) .cs-kesz{display:none!important}.l5{display:none}[data-l="5"] .l5{display:block;margin-bottom:24px}.nagyh{font-size:20px;margin-bottom:10px}
+.lepesek{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-bottom:12px}.lepesek button{border:0;border-bottom:4px solid var(--line);background:none;padding:6px 2px 8px;text-align:left;display:flex;gap:7px;align-items:flex-start;font-weight:600;font-size:15px;line-height:1.2;min-height:52px}.lepesek i{flex:none;font-style:normal;color:var(--ink2)}.lepesek small{display:block;font-weight:500;font-size:13px;color:var(--ink2)}.lepesek [aria-current=step]{border-color:var(--zold);color:var(--zold)}.lepesek [aria-current=step] i{color:var(--zold)}
+.tipsor{display:flex;gap:14px;align-items:center;justify-content:space-between;margin:8px 0}.tipsor #tip{margin:0;flex:1}.tipsor .alap{flex:none;background:var(--ink);border-color:var(--ink);color:#fff;min-height:44px}.tipsor .alap[hidden]{display:none}
+.eszk button:disabled{opacity:.42}#terkep .ny{cursor:pointer}#terkep .ny:focus{outline:none}#terkep .ny:focus-visible path+path{stroke:#6FE0AE}
+.ertem{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:18px 20px}.ertem p{margin:3px 0 12px}.dont{background:#EEF3F1;border-radius:12px;padding:12px 14px;margin-bottom:14px}.dont ul{margin:4px 0 0!important;padding-left:20px;list-style:disc}.atnez{color:var(--ink2);margin:0 0 14px}.ertem .jegy{color:var(--ink2);font-size:15px;margin-top:-6px}.ertem ul{margin-bottom:14px!important}.kesz .ertem,.kesz .l5{margin-top:26px}.kesz #gyart{display:none}
+.csop{margin-top:0!important}.leir{margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}.teny{display:flex;flex-wrap:wrap;gap:8px 32px;margin-bottom:18px}.teny p{margin:0}.teny span{display:block;font-size:14px;color:var(--ink2)}.hasab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px}.hasab h3{font-size:16px;margin:0 0 6px}.hasab ul{margin:0;padding-left:18px}.hasab li{margin-bottom:5px}
+@media(max-width:900px){.hasab{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){.lepesek button{flex-direction:column;gap:1px;font-size:13px;padding:6px 0 8px}.lepesek small{font-size:12px}.ertem{padding:14px}}
+.sor{display:flex;flex-wrap:wrap;gap:8px}
+.sor button{min-height:44px;border:1.5px solid var(--line);background:var(--panel);border-radius:22px;padding:0 16px;font-weight:600}
+.sor button:hover:not(:disabled){border-color:var(--ink)}
+.sor button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.sor button:disabled{opacity:.42;cursor:not-allowed}
+.mint{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.mint p{grid-column:1/-1;margin:6px 0;color:var(--ink2)}.mint em{font-style:normal;font-size:13px;font-weight:600;color:var(--zold);margin-top:auto;padding-top:5px}
+.mint button{border:1.5px solid var(--line);background:var(--panel);border-radius:14px;padding:8px 10px 10px;text-align:left;line-height:1.25;display:flex;flex-direction:column}
+.mint button:hover:not(:disabled){border-color:var(--ink)}
+.mint button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.mint button:disabled{opacity:.45;cursor:not-allowed}
+.mint svg{display:block;width:100%;height:62px;flex:none;background:#D9E2FA;border-radius:8px;margin-bottom:7px}
+.mint b{display:block}.mint small{font-size:13px;color:var(--ink2)}
+.szam{display:flex;flex-wrap:wrap;gap:14px 26px}
+.lep{display:flex;align-items:center;gap:4px}.lep button{width:44px;height:44px;border-radius:22px;border:1.5px solid var(--line);background:var(--panel);font-size:20px;font-weight:600}.lep output{min-width:52px;text-align:center;font-weight:700;font-size:18px}
+.ket{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:20px 28px;align-items:start}
+.fej{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:8px;min-height:44px}.fej h2{margin:0;font-size:20px}
+.fej button,.alap{border:1.5px solid var(--line);background:var(--panel);border-radius:22px;min-height:40px;padding:0 14px;font-weight:600;font-size:14.5px}.fej button:disabled{opacity:.4}
+.fej .jobb{margin-left:auto;display:flex;gap:8px}
+#terkep{display:block;width:100%;max-height:600px;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#22303C;border-radius:16px}
+#terkep .p{cursor:grab;touch-action:none}#terkep .p:active{cursor:grabbing}#terkep .p:focus{outline:none}#terkep .p:focus-visible .fk{stroke:#fff}
+.meret{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14.5px;color:var(--ink2);align-items:center}
+.meret label{display:flex;align-items:center;gap:6px}.meret input{width:74px;height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 8px;font-size:16px;background:#fff;color:var(--ink)}
+.film{position:relative;background:#1B2450;border-radius:16px;overflow:hidden;aspect-ratio:16/9}
+.film canvas{width:100%;height:100%;display:block}
+.nagy{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);border:0;background:#fff;color:var(--ink);border-radius:30px;height:54px;padding:0 26px 0 20px;font-weight:700;font-size:17px;box-shadow:0 6px 24px rgba(10,16,40,.4);display:flex;align-items:center;gap:10px;white-space:nowrap}
+.nagy[hidden]{display:none}
+.vez{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:10px}
+.vez button{width:48px;height:44px;border:0;border-radius:22px;background:var(--ink);color:#fff;display:grid;place-items:center}
+.vez input{width:100%;height:44px;accent-color:var(--zold);margin:0}.vez output{font-variant-numeric:tabular-nums;font-size:14.5px;color:var(--ink2)}
+#felirat{min-height:50px;margin:2px 0 8px;font-size:16.5px;font-weight:500}
+.fejz{display:flex;flex-wrap:wrap;gap:6px}.fejz button{border:0;background:var(--soft);border-radius:18px;min-height:36px;padding:0 13px;font-size:14px;font-weight:600}.fejz button[aria-current=true]{background:var(--ink);color:#fff}
+.chk{display:flex;align-items:center;gap:9px;min-height:44px;font-size:15px}.chk input{width:19px;height:19px;accent-color:var(--zold);flex:none}
+.also{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.also h2{font-size:20px;margin-bottom:10px}
+.ell{list-style:none;margin:0;padding:0}.ell li{display:flex;gap:10px;padding:7px 0;line-height:1.35}.ell i{flex:none;width:22px;height:22px;border-radius:11px;display:grid;place-items:center;font:700 14px var(--ui);color:#fff;background:var(--zold)}.ell .bad i{background:#B3372B}.ell .warn i{background:#A66A12}.ell .bad{font-weight:600;color:#8E261C}
+dl{margin:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;font-size:15px}dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:10px;padding:7px 14px}dl div+div{border-top:1px solid var(--line)}dt{color:var(--ink2)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.f{display:block;font-weight:600;margin-bottom:12px}.f input,.f textarea{display:block;width:100%;margin-top:5px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;font-weight:400;background:#fff}.f textarea{min-height:78px;resize:vertical}
+#kuld,.zold{width:100%;height:50px;border:0;border-radius:25px;background:var(--zold);color:#fff;font-weight:700;font-size:16px}#kuld:disabled,.zold:disabled{opacity:.5;cursor:not-allowed}
+#kesz{margin:12px 0 0;background:var(--zoldbg);border-radius:12px;padding:12px 14px}#kesz[hidden]{display:none}
+@media(max-width:1000px){.ket{grid-template-columns:minmax(0,1fr)}.mint{grid-template-columns:repeat(4,minmax(0,1fr))}.also{grid-template-columns:repeat(2,minmax(0,1fr))}#terkep{max-height:500px}}
+@media(max-width:640px){main{padding:16px 16px 40px}.top div{padding:10px 16px}.mint{grid-template-columns:repeat(2,minmax(0,1fr))}.mod{grid-template-columns:minmax(0,1fr)}.ket2{grid-template-columns:minmax(0,1fr)}.also{grid-template-columns:minmax(0,1fr)}.nagy{height:44px;font-size:15px;padding:0 16px 0 12px;bottom:4%}}
+.haza{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}.vlink{margin-left:auto;white-space:nowrap;display:flex;align-items:center;text-decoration:none;color:inherit}
+#hangh{margin:0 0 8px;font-size:14.5px;color:#8A5A12}#hangh[hidden],#var[hidden]{display:none}#var{padding:60px 24px;text-align:center;color:var(--ink2)}#oldal[hidden],#lap[hidden],#dontes[hidden],#kuld[hidden]{display:none}
+#listak:not(:empty){display:grid;gap:22px;margin-bottom:28px;max-width:900px}#listak h2{font-size:18px}.tl{list-style:none;margin:0;padding:0;background:var(--panel);border:1.5px solid var(--line);border-radius:14px}.tl li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:10px 16px}.tl li+li{border-top:1px solid var(--line)}.tl .ti{flex:1 1 240px}.tl b{display:block}.tl small{color:var(--ink2);font-size:14px}.tl p{flex:1 1 100%;margin:0;font-size:15px}.tl .all{font-weight:600;font-size:14px;color:#8A5A12}.tl .all.jo{color:var(--zold)}
+a.kis{text-decoration:none;color:inherit}#lap{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:24px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;max-width:980px}#lap p{margin:0;flex:1 1 320px;white-space:pre-line}#dontes{display:grid;gap:10px}#dontes .kis{justify-content:center;min-height:46px}
+.nezo .mod,.nezo .val,.nezo .cs-szabad,.nezo #atvisz,.nezo .meret,.nezo #munka .fej .jobb,.nezo #kuldc,.nezo .atnez,.nezo #nevl,.nezo #megjl,.nezo #kuld,.atnezes #kuld,.atnezes .atnez{display:none!important}.nezo #app select{pointer-events:none;appearance:none;border:0;background:none;padding:0;height:auto;margin:0}.nezo #terkep{pointer-events:none}
+</style></head><body>
+<header class="top"><div><a class="haza" href="../"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#22303C"/><circle cx="17" cy="17" r="9" fill="none" stroke="#4FC3F7" stroke-width="4"/></svg>DSZP Blazepod</a><a class="alap vlink" href="../">Vissza az oldalra</a></div></header>
+<p id="var" role="status">Betöltés…</p>
+<main id="oldal" hidden>
+<h1 id="cim">Gyakorlattervező</h1>
+<section id="lap" hidden></section>
+<div id="listak"></div>
+<div class="mod" id="mod" role="group" aria-label="Hogyan kezded?"><button data-v="sema"><b>Kész sémából</b><small>Választasz egy játékot, és igazítasz rajta</small></button><button data-v="szabad"><b>Üres lapról</b><small>Mindent te teszel le, az elejétől</small></button></div>
+<section class="val">
+ <div><h2>Hol lesz?</h2><div class="sor" id="hol"></div></div>
+ <div class="cs-sema"><div class="szur"><div><h2>Kivel játszanak?</h2><div class="sor kicsi" id="kivel"></div></div><div><h2>Mi a cél?</h2><div class="sor kicsi" id="cel"></div></div></div><div class="mint" id="minta"></div></div>
+ <div class="szam cs-sema"><div><h2>Hány pod?</h2><div class="sor" id="pod"></div></div><div id="csbox"><h2>Hány csapat?</h2><div class="sor" id="csapat"></div></div><div><h2>Hány gyerek?</h2><div class="lep"><button id="gm" aria-label="Kevesebb gyerek">−</button><output id="gy"></output><button id="gp" aria-label="Több gyerek">+</button></div></div></div>
+ <div class="szam"><div id="formabox"><h2>Hogyan haladjanak?</h2><div class="sor kicsi" id="forma"></div></div><div id="gyakbox"><h2>Mit csináljanak a fények között?</h2><div class="sor kicsi" id="gyak"></div></div></div>
+</section>
+<section class="ket" id="munka">
+ <div><div class="fej"><h2 id="rajzc">A podok helye</h2><div class="jobb"><button id="vissza">Visszavonás</button><button id="alap">Alaphelyzet</button></div></div>
+  <div class="cs-szabad"><div class="lepesek" id="lepesek" role="group" aria-label="A tervezés lépései"></div><div class="eszk" id="eszk" role="group" aria-label="Mit teszel le?"></div><div class="eszk vissz" id="vissz" role="group" aria-label="Hogyan jöjjenek vissza a podtól?"></div><div class="tipsor"><p id="tip" aria-live="polite"></p><button class="alap" id="tovabb"></button></div></div>
+  <svg id="terkep" role="group" aria-label="A helyszín felülnézetben, mozgatható podokkal"></svg>
+  <div class="meret"><label>Szélesség <input id="mw" type="number" min="4" max="40" step="0.5" inputmode="decimal"> m</label><label>Hosszúság <input id="mh" type="number" min="4" max="40" step="0.5" inputmode="decimal"> m</label><span id="becs"></span></div>
+  <button class="alap cs-sema" id="atvisz">Átviszem az üres lapra, és szabadon alakítom</button></div>
+ <div><div class="cs-kesz" id="filmbox"><div class="fej"><h2>Így fog kinézni</h2><label class="chk jobb"><input type="checkbox" id="appal" checked>Az app beállítása is legyen benne</label></div>
+  <div class="film" id="film"><button class="nagy" id="nagy"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l14 8-14 8z" fill="currentColor"/></svg><span>Film indítása hanggal</span></button></div>
+  <div class="vez"><button id="play" aria-label="Lejátszás"></button><input id="csuszka" type="range" min="0" max="100" step="0.1" value="0" aria-label="Hol tart a film"><output id="ido"></output></div>
+  <p id="felirat" aria-live="off"></p><p id="hangh" role="status" hidden>A felolvasás most nem érhető el, a film felirattal megy.</p><div class="fejz" id="fejz"></div></div>
+  <div class="cs-szabad l5"><h2 class="nagyh">Csoportok és indulás</h2><div class="csop" id="csoportok"></div><label class="f" id="utesl" style="margin-top:14px">Mivel oltják ki a fényt?<select id="utes"><option value="kez">Kézzel</option><option value="lab">Lábbal</option></select></label>
+  <div class="ket2"><label class="f">A feladat a te szavaiddal<textarea id="feladat" maxlength="400" placeholder="Nem kötelező. Soronként egy mondat"></textarea></label><label class="f">Saját szabályok<textarea id="szabaly" maxlength="400" placeholder="Nem kötelező. Soronként egy mondat"></textarea></label></div></div>
+  <div class="cs-szabad ertem"><h2 class="nagyh">Így értem a tervedet</h2><div id="ertem"></div><ul class="ell" id="ell2"></ul><button class="zold" id="gyart"></button></div></div>
+</section>
+<section class="leir cs-kesz"><h2 class="nagyh">A gyakorlat leírása</h2><div id="leiras"></div></section>
+<section class="also cs-kesz">
+ <div><h2>Biztonság és elrendezés</h2><ul class="ell" id="ell"></ul></div>
+ <div><h2>Ezt állítsd be az appban</h2><dl id="app"></dl></div>
+ <div><h2 id="kuldc">Add oda a kollégáknak</h2><p class="atnez">Nem kell tökéletesnek lennie. Beküldés után Laci mindig átnézi, és ha kell, segít és kijavítja. A kollégák csak utána látják.</p><label class="f" id="nevl">A gyakorlat neve<input id="nev" type="text" maxlength="20" autocomplete="off"></label><label class="f" id="megjl">Megjegyzés, ha van<textarea id="megj" maxlength="400" placeholder="Például: másodikban oldalazva is jó. Vagy: ebben kérek segítséget"></textarea></label><button id="kuld">Beküldöm</button><div id="dontes" hidden></div><p id="kesz" role="status" hidden></p></div>
+</section>
+</main>
+<script src="motor.js?v=1"></script><script src="mondatok.js?v=1"></script><script src="film.js?v=1"></script><script src="utvonal.js?v=1"></script><script src="tervezo.js?v=1"></script><script type="module" src="kapcsolat.js?v=1"></script>
+</body></html>
