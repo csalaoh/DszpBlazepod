@@ -565,13 +565,15 @@ let CARDS=[], FB=[], APPBAN={}, TERVEK=[], state={q:"",f:{}}, openId=null, star=
 const fbOf = c => FB.filter(f=>f.card===c.id);
 const tried = c => c.kiprobalva || fbOf(c).some(f=>f.tried);
 /* A BlazePod-fiók közös: amit egy kolléga egyszer elmentett, azt a többieknek már csak meg kell nyitni. */
-const appNev = c => c.tipus==="Kezdd itt" ? "" : c.app_nev || (c.app?.length ? "DSZP "+c.cim : "");
+/* Az app a gyakorlat nevében nem fogad el ékezetes betűt. */
+const ekezetNelkul = s => (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const appNev = c => c.tipus==="Kezdd itt" ? "" : ekezetNelkul(c.app_nev || (c.app?.length ? "DSZP "+c.cim : ""));
 /* A videók létrehozós része másodpercben, a videó teljes hosszával (d) azonosítva: új változatnál új sor kell, ismeretlen hossznál nem ugrunk. */
 const LETREHOZAS = {
-  fenyvalto:[{d:303.3,r:[27.6,83.3]},{d:288.5,r:[26.8,79.9]}],
-  fenyvonat:[{d:267.9,r:[29.2,79.9]},{d:281.6,r:[30.3,82.3]}],
-  dzsungeltura:[{d:291.6,r:[35.5,88]},{d:278.1,r:[34.1,85.3]}],
-  "tantermi-fenyseta":[{d:242,r:[26.4,76.6]}],
+  fenyvalto:[{d:292.9,r:[26.8,84.3]},{d:303.3,r:[27.6,83.3]},{d:288.5,r:[26.8,79.9]}],
+  fenyvonat:[{d:272.3,r:[29.2,84.3]},{d:267.9,r:[29.2,79.9]},{d:281.6,r:[30.3,82.3]}],
+  dzsungeltura:[{d:282.5,r:[34.1,89.7]},{d:291.6,r:[35.5,88]},{d:278.1,r:[34.1,85.3]}],
+  "tantermi-fenyseta":[{d:246.4,r:[26.4,81]},{d:242,r:[26.4,76.6]}],
 };
 const kihagy = (c,d=c.hossz) => !APPBAN[c.id] ? [] : (LETREHOZAS[c.slug]||[]).filter(x=>Math.abs(x.d-d)<1).map(x=>x.r).slice(0,1);
 const hossz = c => Math.round(c.hossz - kihagy(c).reduce((a,[k,v])=>a+v-k,0));
