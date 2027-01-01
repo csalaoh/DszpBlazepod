@@ -5,6 +5,7 @@ const esc = s => (s ?? "").toString().replace(/[&<>"']/g, m => "&#" + m.charCode
 const chk = ({ data, error }) => { if (error) throw error; return data; };
 const hibaSz = e => { const m = e?.message || String(e); return /fetch|network/i.test(m) ? "Nincs kapcsolat a szerverrel. Ellenőrizd az internetet, és próbáld újra." : /JWT|row-level|permission/i.test(m) ? "Lejárt a belépésed. Töltsd újra az oldalt, a félkész terved megmarad." : m; };
 const nap = d => new Date(d).toLocaleDateString("hu-HU", { month: "short", day: "numeric" });
+const KEZD = { sablon: "sema", ures: "szabad" }[new URLSearchParams(location.search).get("kezd")];
 const param = new URLSearchParams(location.search).get("terv"), ID = /^\d+$/.test(param || "") ? +param : null;
 const ALL = { bekuldve: ["Átnézésre vár", ""], kesz: ["A kollégák is látják", "jo"], vissza: ["Nem került ki", ""] };
 const MEZOK = "id,nev,helyszin,podok,gyerek,megj,valasz,statusz,user_id,created_at,updated_at,profiles(full_name,email)";
@@ -80,5 +81,7 @@ addEventListener("beforeunload", e => { if (sor && ed() && JSON.stringify(T.get(
       setInterval(ment, 3000); addEventListener("pagehide", ment); await listak();
     }
     $("var").hidden = true; $("oldal").hidden = false; dispatchEvent(new Event("resize"));
+    /* Az „Új ötlet” gombjairól jövet rögtön a választott kezdés nyílik meg. A félkész üres lapos terv közben megmarad. */
+    if (KEZD && !ID) { $("mod").querySelector(`[data-v=${KEZD}]`).click(); history.replaceState(null, "", "./"); $("mod").scrollIntoView({ block: "start" }); }
   } catch (e) { console.error(e); $("var").textContent = "Nem sikerült betölteni a tervezőt. " + hibaSz(e); }
 })();
